@@ -2,7 +2,12 @@
 title: "Log Aggregation Platform"
 status: "In Progress"
 metrics: ["Documents/day: ~1B", "Volume/day: ~1TB"]
-techStack: ["Filebeat", "Logstash", "Elasticsearch"]
+techStack: ["Filebeat", "Logstash", "Elasticsearch", "Kibana"]
+flow:
+  - { label: "Filebeat", icon: "ship", note: "ship" }
+  - { label: "Logstash", icon: "filter", note: "parse" }
+  - { label: "Elastic", icon: "db", note: "~1TB/day" }
+  - { label: "Kibana", icon: "chart", note: "query" }
 order: 3
 ---
 

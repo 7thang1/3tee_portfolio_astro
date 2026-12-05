@@ -1,35 +1,37 @@
 ---
+import Icon from './Icon.astro';
+
 const categories = [
     {
-        icon: '🐧', title: 'Operating Systems',
+        icon: 'terminal', title: 'Operating Systems',
         items: [['Linux (RHEL/Ubuntu/CentOS)', '#FCC624']],
     },
     {
-        icon: '🐳', title: 'Containers & Orchestration',
+        icon: 'cube', title: 'Containers & Orchestration',
         items: [['Docker', '#2496ED'], ['Kubernetes', '#326CE5'], ['Helm', '#EF7B4D'], ['OpenShift Service Mesh 3 (Istio)', '#EE0000']],
     },
     {
-        icon: '📨', title: 'Enterprise Middleware',
+        icon: 'queue', title: 'Enterprise Middleware',
         items: [['IBM MQ', '#054ADA'], ['Redis Enterprise', '#DC382D'], ['JBoss', '#CC0000']],
     },
     {
-        icon: '⚙️', title: 'IaC & Automation',
+        icon: 'gear', title: 'IaC & Automation',
         items: [['Terraform', '#7B42BC'], ['Ansible', '#EE0000']],
     },
     {
-        icon: '🚀', title: 'CI/CD Pipeline',
+        icon: 'loop', title: 'CI/CD Pipeline',
         items: [['GitLab CI', '#FC6D26'], ['GitHub Actions', '#2088FF'], ['ArgoCD', '#EF7B4D'], ['Jenkins', '#D33833']],
     },
     {
-        icon: '📊', title: 'Monitoring & Observability',
+        icon: 'pulse', title: 'Monitoring & Observability',
         items: [['Prometheus', '#E6522C'], ['Grafana', '#F46800'], ['ELK Stack', '#00BFB3'], ['APM', '#F04E98'], ['OpenTelemetry', '#F5A800']],
     },
     {
-        icon: '🌐', title: 'Networking & Security',
+        icon: 'globe', title: 'Networking & Security',
         items: [['Nginx / HAProxy', '#009639'], ['iptables / nftables', '#8892A8']],
     },
     {
-        icon: '💻', title: 'Scripting & Programming',
+        icon: 'code', title: 'Scripting & Programming',
         items: [['Bash / Shell', '#4EAA25'], ['Python', '#3776AB'], ['Go', '#00ADD8']],
     },
 ];
@@ -45,7 +47,7 @@ const categories = [
             {categories.map((cat, i) => (
                 <div class="skill-category" data-aos="fade-up" data-aos-delay={i ? i * 100 : undefined}>
                     <div class="skill-category-header">
-                        <span class="skill-icon">{cat.icon}</span>
+                        <span class="skill-icon art-tile"><Icon name={cat.icon} size={22} /></span>
                         <h3>{cat.title}</h3>
                     </div>
                     <div class="skill-items">

@@ -3,6 +3,11 @@ title: "Automated OpenShift Deployment"
 status: "Operational"
 metrics: ["Time saved: 40h/month", "Error rate: <1%"]
 techStack: ["Ansible", "Terraform", "ArgoCD", "Bash"]
+flow:
+  - { label: "Bare-metal", icon: "server", note: "provision" }
+  - { label: "Ansible", icon: "gear", note: "configure" }
+  - { label: "OpenShift", icon: "cluster", note: "install" }
+  - { label: "ArgoCD", icon: "sync", note: "GitOps" }
 order: 1
 ---
 
