@@ -798,34 +798,6 @@ img {
     flex-shrink: 0;
 }
 
-.skill-bar-container {
-    margin-top: 4px;
-}
-
-.skill-bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-tertiary);
-    margin-bottom: 6px;
-}
-
-.skill-bar {
-    height: 4px;
-    background: var(--bg-primary);
-    border-radius: 2px;
-    overflow: hidden;
-}
-
-.skill-bar-fill {
-    height: 100%;
-    width: 0;
-    background: var(--gradient-primary);
-    border-radius: 2px;
-    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 /* === Experience / Timeline === */
 .timeline {
     position: relative;

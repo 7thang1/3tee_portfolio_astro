@@ -1,8 +1,8 @@
 ---
 title: "Centralized Monitoring System"
 status: "Operational"
-metrics: ["Servers: 500+", "Alert delay: <10s"]
-techStack: ["Prometheus", "Grafana", "Alertmanager", "Python"]
+metrics: ["VMs: ~200", "OCP bare-metal nodes: ~50"]
+techStack: ["ELK Stack", "APM", "Grafana", "OpenTelemetry"]
 order: 2
 ---
 
