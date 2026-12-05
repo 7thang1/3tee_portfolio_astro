@@ -1,357 +1,92 @@
 /* =============================================
-   SRE / SysAdmin Portfolio — JavaScript
+   3tee portfolio — behaviour
+   The only ambient motion is the fleet coming up in the hero.
    ============================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ========== Particle Background ==========
-    const canvas = document.getElementById('particles-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let mouse = { x: null, y: null };
+    // ========== Fleet boot sequence ==========
+    // Hosts are rendered "Ready" so the page is complete without JS.
+    // Here they are reset to outlines and brought up from the centre outwards
+    // while the counters below the drawing climb.
+    const fleet = document.getElementById('fleet');
+    if (fleet && !reduceMotion) {
+        const hosts = Array.from(fleet.querySelectorAll('.host'));
+        const counters = {
+            node: { el: document.getElementById('count-node'), n: 0 },
+            vm: { el: document.getElementById('count-vm'), n: 0 },
+        };
+        Object.values(counters).forEach(c => { if (c.el) c.el.textContent = '0'; });
+        fleet.classList.add('booting');
 
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+        const duration = 2600;
+        const delay = 500;
+        let start = null;
+        let lit = 0;
 
-    class Particle {
-        constructor() {
-            this.reset();
-        }
-        reset() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 1.5 + 0.5;
-            this.speedX = (Math.random() - 0.5) * 0.4;
-            this.speedY = (Math.random() - 0.5) * 0.4;
-            this.opacity = Math.random() * 0.4 + 0.1;
-            this.rgb = ['0, 229, 255', '179, 136, 255', '255, 122, 182'][Math.floor(Math.random() * 3)];
-        }
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
-            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-        }
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${this.rgb}, ${this.opacity})`;
-            ctx.fill();
-        }
-    }
+        function step(now) {
+            if (start === null) start = now;
+            const t = Math.min(Math.max(now - start - delay, 0) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 2);
+            const target = Math.round(eased * hosts.length);
 
-    function initParticles() {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
-            particles = [];
-            return;
-        }
-
-        let density = window.innerWidth < 768 ? 20000 : 12000;
-        const count = Math.min(Math.floor((canvas.width * canvas.height) / density), window.innerWidth < 768 ? 60 : 120);
-        particles = [];
-        for (let i = 0; i < count; i++) {
-            particles.push(new Particle());
-        }
-    }
-    initParticles();
-
-    function connectParticles() {
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 120) {
-                    ctx.beginPath();
-                    ctx.strokeStyle = `rgba(0, 229, 255, ${0.06 * (1 - dist / 120)})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.stroke();
-                }
+            while (lit < target) {
+                const host = hosts[lit++];
+                host.classList.add('on');
+                const kind = host.classList.contains('host-node') ? 'node' : 'vm';
+                const c = counters[kind];
+                c.n++;
+                if (c.el) c.el.textContent = c.n;
             }
+
+            if (t < 1) requestAnimationFrame(step);
+            else fleet.classList.remove('booting');
         }
+        requestAnimationFrame(step);
     }
 
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (particles.length > 0) {
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            connectParticles();
-        }
-        requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
-
-    document.addEventListener('mousemove', e => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-
-
-    // ========== Navbar Scroll Effect ==========
+    // ========== Navigation ==========
     const navbar = document.getElementById('navbar');
-    const sections = document.querySelectorAll('.section, .hero');
     const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main > section, main > header');
 
-    window.addEventListener('scroll', () => {
-        // Scrolled state
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
+    function onScroll() {
+        navbar.classList.toggle('scrolled', window.scrollY > 40);
 
-        // Active nav link
         let current = '';
         sections.forEach(section => {
-            const top = section.offsetTop - 100;
-            if (window.scrollY >= top) {
-                current = section.getAttribute('id');
-            }
+            if (window.scrollY >= section.offsetTop - 120) current = section.id;
         });
         navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('data-section') === current) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-
-    // ========== Mobile Nav Toggle ==========
-    const navToggle = document.getElementById('nav-toggle');
-    const navLinksContainer = document.getElementById('nav-links');
-
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinksContainer.classList.toggle('active');
-    });
-
-    navLinksContainer.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinksContainer.classList.remove('active');
-        });
-    });
-
-
-    // ========== Terminal Typing Effect ==========
-    const commands = [
-        {
-            cmd: 'cat /etc/profile/just3tee', output: [
-                '<span style="color:#00e676">╔══════════════════════════════════════╗</span>',
-                '<span style="color:#00e676">║</span>  <span style="color:#00e5ff;font-weight:bold">Thi Tan Thinh (3tee)</span>              <span style="color:#00e676">║</span>',
-                '<span style="color:#00e676">║</span>  System Admin @ SACOMBANK           <span style="color:#00e676">║</span>',
-                '<span style="color:#00e676">║</span>  Ho Chi Minh City, Vietnam          <span style="color:#00e676">║</span>',
-                '<span style="color:#00e676">╚══════════════════════════════════════╝</span>',
-                '',
-                '<span style="color:#b388ff">Platform:</span>  Red Hat OpenShift (OCP)',
-                '<span style="color:#b388ff">Certs:</span>     <span style="color:#00e676">4x Red Hat Certified</span>',
-                '<span style="color:#b388ff">Stack:</span>     RHEL · IBM MQ · Redis · Prometheus',
-                '<span style="color:#b388ff">Status:</span>    <span style="color:#00e676">● OPERATIONAL</span>',
-            ]
-        },
-        {
-            cmd: 'oc get nodes -o wide', output: [
-                '<span style="color:#5a6478">NAME              STATUS   ROLES          AGE    VERSION</span>',
-                'ocp-master-01     <span style="color:#00e676">Ready</span>    control-plane  200d   v4.15.3',
-                'ocp-master-02     <span style="color:#00e676">Ready</span>    control-plane  200d   v4.15.3',
-                'ocp-master-03     <span style="color:#00e676">Ready</span>    control-plane  200d   v4.15.3',
-                'ocp-worker-01     <span style="color:#00e676">Ready</span>    worker         200d   v4.15.3',
-                'ocp-worker-02     <span style="color:#00e676">Ready</span>    worker         200d   v4.15.3',
-                'ocp-infra-01      <span style="color:#00e676">Ready</span>    infra          200d   v4.15.3',
-                '',
-                '<span style="color:#00e676">All banking services operational ✓</span>',
-            ]
-        },
-        {
-            cmd: 'uptime && promtool check rules', output: [
-                '<span style="color:#b388ff">up 365 days, 23:59</span>, load average: 0.42, 0.38, 0.35',
-                '',
-                '<span style="color:#5a6478">Checking alert rules...</span>',
-                '  core-banking.rules    <span style="color:#00e676">✓ SUCCESS</span>  12 rules',
-                '  payment-gateway.rules <span style="color:#00e676">✓ SUCCESS</span>  8 rules',
-                '  ibm-mq.rules          <span style="color:#00e676">✓ SUCCESS</span>  5 rules',
-                '  redis-cluster.rules   <span style="color:#00e676">✓ SUCCESS</span>  6 rules',
-                '',
-                '<span style="color:#ffd740">Coffee level: ████████░░ 80%</span>  ☕',
-            ]
-        },
-    ];
-
-    let currentCmdIndex = 0;
-    const typedCommand = document.getElementById('typed-command');
-    const terminalOutput = document.getElementById('terminal-output');
-
-    function typeCommand(cmd, callback) {
-        let i = 0;
-        typedCommand.textContent = '';
-        terminalOutput.innerHTML = '';
-
-        function type() {
-            if (i < cmd.length) {
-                typedCommand.textContent += cmd[i];
-                i++;
-                setTimeout(type, 30 + Math.random() * 50);
-            } else {
-                setTimeout(callback, 300);
-            }
-        }
-        type();
-    }
-
-    function showOutput(lines) {
-        lines.forEach((line, index) => {
-            setTimeout(() => {
-                const div = document.createElement('div');
-                div.className = 'output-line';
-                div.innerHTML = line;
-                div.style.animationDelay = `${index * 0.05}s`;
-                terminalOutput.appendChild(div);
-            }, index * 60);
+            link.classList.toggle('active', link.dataset.section === current);
         });
     }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    function runTerminalLoop() {
-        const { cmd, output } = commands[currentCmdIndex];
-        typeCommand(cmd, () => {
-            showOutput(output);
-            currentCmdIndex = (currentCmdIndex + 1) % commands.length;
-            setTimeout(runTerminalLoop, output.length * 60 + 4000);
-        });
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-links');
+
+    function setMenu(open) {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
     }
 
-    setTimeout(runTerminalLoop, 800);
+    toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-
-    // ========== Stats Counter Animation ==========
-    function animateCounters() {
-        const stats = document.querySelectorAll('.stat-number');
-        stats.forEach(stat => {
-            const target = parseFloat(stat.getAttribute('data-target'));
-            const isDecimal = target % 1 !== 0;
-            const duration = 2000;
-            const startTime = performance.now();
-
-            function update(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                // Ease out cubic
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = target * eased;
-
-                if (isDecimal) {
-                    stat.textContent = current.toFixed(2);
-                } else {
-                    stat.textContent = Math.floor(current);
-                }
-
-                if (progress < 1) {
-                    requestAnimationFrame(update);
-                }
-            }
-            requestAnimationFrame(update);
-        });
-    }
-
-
-    // ========== Scroll Reveal (AOS-like) ==========
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const delay = entry.target.getAttribute('data-aos-delay') || 0;
-                setTimeout(() => {
-                    entry.target.classList.add('aos-animate');
-                }, parseInt(delay));
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
-
-
-    // ========== Stats Counter trigger ==========
-    const heroObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounters();
-                heroObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.3 });
-
-    const heroStats = document.querySelector('.hero-stats');
-    if (heroStats) heroObserver.observe(heroStats);
-
-
-    // ========== Contact Form ==========
-    const contactForm = document.getElementById('contact-form');
-    const submitBtn = document.getElementById('submit-btn');
-
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const btnText = submitBtn.querySelector('.btn-text');
-        const originalText = btnText.textContent;
-
-        btnText.textContent = 'Sending...';
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.7';
-
-        // Simulate form submission
-        setTimeout(() => {
-            btnText.textContent = '✓ Sent Successfully!';
-            submitBtn.style.background = 'linear-gradient(135deg, #00e676, #00c853)';
-
-            setTimeout(() => {
-                btnText.textContent = originalText;
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-                submitBtn.style.background = '';
-                contactForm.reset();
-            }, 3000);
-        }, 1500);
-    });
-
-
-    // ========== Cursor Spotlight on Cards ==========
-    document.querySelectorAll('.project-card, .skill-category, .cert-card, .timeline-content, .stat-item, .highlight-item, .contact-item')
-        .forEach(card => {
-            card.classList.add('spotlight');
-            card.addEventListener('pointermove', e => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                card.style.setProperty('--my', `${e.clientY - r.top}px`);
-            });
-        });
-
-
-    // ========== Smooth Scroll for Nav Links ==========
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+    // ========== Contact form → prefilled email ==========
+    const form = document.getElementById('contact-form');
+    if (form) {
+        form.addEventListener('submit', e => {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
+            const data = new FormData(form);
+            const subject = `[Portfolio] ${data.get('subject')} — ${data.get('name')}`;
+            const body = `${data.get('message')}\n\n— ${data.get('name')}`;
+            window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
-    });
-
+    }
 });

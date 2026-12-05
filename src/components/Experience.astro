@@ -1,41 +1,23 @@
 ---
 import { getCollection, render } from 'astro:content';
 
-const experienceEntries = await getCollection('experience');
-const sortedExperience = experienceEntries.sort((a, b) => a.data.order - b.data.order);
+const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(entries.map(async e => ({ ...e.data, Content: (await render(e)).Content })));
 ---
-<section class="section" id="experience">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">// 03</span>
-            <h2 class="section-title">Experience</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="timeline">
-            {
-                sortedExperience.map(async (entry, index) => {
-                    const { role, company, period } = entry.data;
-                    const { Content } = await render(entry);
-                    const aosDir = index % 2 === 0 ? "fade-right" : "fade-left";
-
-                    return (
-                        <div class="timeline-item" data-aos={aosDir}>
-                            <div class="timeline-marker">
-                                <div class="timeline-dot"></div>
-                            </div>
-                            <div class="timeline-content">
-                                {index === 0 && <div class="timeline-badge current">Hiện tại</div>}
-                                <h3 class="timeline-title">{role}</h3>
-                                <div class="timeline-company">{company}</div>
-                                <div class="timeline-period">{period}</div>
-                                <div class="timeline-details-wrapper">
-                                    <Content />
-                                </div>
-                            </div>
-                        </div>
-                    );
-                })
-            }
-        </div>
+<section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+        <h2 class="section-title" id="experience-title">Kinh nghiệm</h2>
+        <ol class="timeline">
+            {rendered.map((job, i) => (
+                <li class={`job ${i === 0 ? 'is-current' : ''}`}>
+                    <p class="job-period">{job.period}</p>
+                    <div class="job-body">
+                        <h3 class="job-role">{job.role}</h3>
+                        <p class="job-company">{job.company}{i === 0 && <span class="job-now">hiện tại</span>}</p>
+                        <div class="job-notes"><job.Content /></div>
+                    </div>
+                </li>
+            ))}
+        </ol>
     </div>
 </section>

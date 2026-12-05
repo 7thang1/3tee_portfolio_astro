@@ -1,25 +1,25 @@
 ---
+const links = [
+    ['about', 'Giới thiệu'],
+    ['skills', 'Kỹ năng'],
+    ['experience', 'Kinh nghiệm'],
+    ['projects', 'Dự án'],
+    ['certifications', 'Chứng chỉ'],
+    ['contact', 'Liên hệ'],
+];
 ---
-<nav class="navbar" id="navbar">
-    <div class="nav-container">
-        <a href="#hero" class="nav-logo">
-            <span class="logo-bracket">[</span>
-            <span class="logo-text">3tee</span>
-            <span class="logo-cursor">_</span>
-            <span class="logo-bracket">]</span>
+<nav class="navbar" id="navbar" aria-label="Điều hướng chính">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="3tee, về đầu trang">
+            <span class="nav-led" aria-hidden="true"></span>3tee
         </a>
-        <div class="nav-links" id="nav-links">
-            <a href="#about" class="nav-link" data-section="about">About</a>
-            <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-            <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-            <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-            <a href="#certifications" class="nav-link" data-section="certifications">Certs</a>
-            <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-        </div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-            <span></span>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span>
         </button>
+        <div class="nav-links" id="nav-links">
+            {links.map(([id, label]) => (
+                <a href={`#${id}`} class="nav-link" data-section={id}>{label}</a>
+            ))}
+        </div>
     </div>
 </nav>

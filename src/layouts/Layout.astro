@@ -1,8 +1,9 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import '../styles/global.css';
-import '../styles/art.css';
+import '../styles/blueprint.css';
+
+const fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap';
 ---
 
 <!DOCTYPE html>
@@ -12,36 +13,21 @@ import '../styles/art.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thi Tan Thinh (3tee) — System Admin & Platform Engineer Portfolio</title>
     <meta name="description" content="Portfolio của Thi Tan Thinh (3tee) — System Administrator tại SACOMBANK, chuyên về OpenShift, Kubernetes, RHEL, observability và digital banking platform.">
+    <meta name="theme-color" content="#0f2a4a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap">
-    </noscript>
+    <link rel="preload" as="style" href={fonts}>
+    <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href={fonts}></noscript>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
-    <!-- Ambient art layers -->
-    <div class="aurora" aria-hidden="true">
-        <span class="aurora-blob aurora-1"></span>
-        <span class="aurora-blob aurora-2"></span>
-        <span class="aurora-blob aurora-3"></span>
-    </div>
-    <div class="grain" aria-hidden="true"></div>
-
-    <!-- Particle Background -->
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- Navigation -->
+    <a class="skip-link" href="#about">Bỏ qua phần mở đầu</a>
     <Navbar />
-
-    <!-- Main Content -->
-    <slot />
-
-    <!-- Footer -->
+    <main>
+        <slot />
+    </main>
     <Footer />
-
     <script is:inline defer src="/script.js"></script>
 </body>
 </html>

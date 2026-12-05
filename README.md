@@ -33,12 +33,13 @@
 
 | | |
 |---|---|
-| **Editorial type** | Inter + JetBrains Mono for the engineering voice, *Instrument Serif* italics for the human one. |
-| **Ambient layer** | Drifting aurora, film grain, tinted particles — all calm, all switched off under `prefers-reduced-motion`. |
-| **Infra constellation** | A generative SVG in *About*: one dot per machine — ~50 OpenShift bare-metal nodes orbiting the control plane, ~200 VMs around them. Seeded, so every build draws the same sky. |
-| **Pipeline diagrams** | Each project can declare a `flow:` in its frontmatter and gets an animated diagram — packets literally travel Filebeat → Logstash → Elastic → Kibana. |
+| **Cyanotype blueprint** | Prussian-blue drafting sheet with a 24/120px grid, paper tooth and a sheet border. Amber is used for one thing only: something that is up and Ready. |
+| **The fleet** | The hero is a drawing of the real infrastructure, one mark per machine: ~50 OpenShift bare-metal nodes around the control plane, ~200 VMs outside. On load the hosts come up from the centre outwards while the counters climb. It is the only ambient motion on the page. |
+| **Type** | Fraunces for everything a person reads, IBM Plex Mono only where a machine is talking. |
+| **Drawings, not cards** | Skills are a bill of materials, experience is a datum line, each project is a pipeline drawing with crop marks, driven by `flow:` in its frontmatter. |
 | **Hand-drawn icons** | One small SVG icon set (`Icon.astro`), no icon library, no CDN. |
-| **Content collections** | Experience, projects and certifications live in Markdown under `src/content/`. |
+| **Plain contact** | The form opens your mail app with the message prefilled, nothing is sent behind your back. |
+| **Quality floor** | Works without JavaScript, keyboard focus visible, `prefers-reduced-motion` respected, no horizontal scroll down to 390px. |
 
 <br>
 
@@ -47,9 +48,8 @@
 ```text
 src/
 ├── components/      Hero, About, Skills, Experience, Projects, Certifications, Contact…
-│   ├── Icon.astro       hand-drawn line icons
-│   ├── InfraArt.astro   generative infrastructure constellation
-│   └── Marquee.astro    tilted tech-stack ticker
+│   ├── Fleet.astro      blueprint drawing of the fleet (hero)
+│   └── Icon.astro       hand-drawn line icons
 ├── content/
 │   ├── experience/      one .md per role
 │   ├── projects/        one .md per project (metrics, stack, optional flow / repo)
@@ -57,9 +57,8 @@ src/
 ├── layouts/Layout.astro
 ├── pages/index.astro
 └── styles/
-    ├── global.css       base design system
-    └── art.css          the editorial / illustration layer on top
-public/script.js         particles, terminal typing, reveals, card spotlight
+    └── blueprint.css    the whole design system
+public/script.js         fleet boot sequence, navigation, contact form
 ```
 
 <br>
@@ -111,5 +110,5 @@ Available flow icons: `server` `ship` `filter` `db` `chart` `gear` `cluster` `sy
   <a href="https://www.linkedin.com/in/tanthinhthi/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://github.com/just3tee">GitHub</a>
   <br>
-  <sub><i>Ho Chi Minh City — all systems operational.</i></sub>
+  <sub><i>Ho Chi Minh City. All systems operational.</i></sub>
 </p>
