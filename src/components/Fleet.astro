@@ -36,14 +36,24 @@ const spokes = hosts.filter(h => h.kind === 'node').filter((_, i) => i % 5 === 0
         <title id="fleet-title">Bản vẽ đội máy: khoảng 50 node OpenShift bare-metal quanh control plane và khoảng 200 máy ảo bên ngoài</title>
 
         <g class="fleet-construction" fill="none">
-            <circle cx={C} cy={C} r="100" />
-            <circle cx={C} cy={C} r="150" stroke-dasharray="3 5" />
-            <circle cx={C} cy={C} r="244" stroke-dasharray="1 7" />
+            <circle class="ring ring-a" cx={C} cy={C} r="100" stroke-dasharray="40 6 2 6" />
+            <circle class="ring ring-b" cx={C} cy={C} r="150" stroke-dasharray="3 5" />
+            <circle class="ring ring-c" cx={C} cy={C} r="244" stroke-dasharray="1 7" />
             <path d={`M${C - 256} ${C}H${C + 256}M${C} ${C - 256}V${C + 256}`} stroke-dasharray="10 4 2 4" />
         </g>
 
         <g class="fleet-spokes">
             {spokes.map(h => <line x1={C} y1={C} x2={r2(h.x)} y2={r2(h.y)} />)}
+        </g>
+
+        <g class="fleet-packets">
+            {spokes.map((h, i) => (
+                <circle r="2.4" cx={C} cy={C}>
+                    <animate attributeName="cx" values={`${C};${r2(h.x)}`} dur="1.6s" begin={`${3.4 + i * 0.7}s`} repeatCount="indefinite" />
+                    <animate attributeName="cy" values={`${C};${r2(h.y)}`} dur="1.6s" begin={`${3.4 + i * 0.7}s`} repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.6s" begin={`${3.4 + i * 0.7}s`} repeatCount="indefinite" />
+                </circle>
+            ))}
         </g>
 
         <g class="fleet-hosts">

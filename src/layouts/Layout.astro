@@ -19,9 +19,14 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@
     <link rel="preload" as="style" href={fonts}>
     <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href={fonts}></noscript>
+    <script is:inline>
+        document.documentElement.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
+    <div class="crosshair" aria-hidden="true"><span class="ch-x"></span><span class="ch-y"></span><span class="ch-label"></span></div>
     <a class="skip-link" href="#about">Bỏ qua phần mở đầu</a>
     <Navbar />
     <main>

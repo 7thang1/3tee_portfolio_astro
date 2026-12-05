@@ -11,7 +11,7 @@ const focus = [
 <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap about">
         <div class="about-copy">
-            <h2 class="section-title" id="about-title">Giới thiệu</h2>
+            <h2 class="section-title reveal" id="about-title">Giới thiệu</h2>
             <p class="about-lede">
                 Xin chào, mình là Thi Tan Thinh, hay 3tee. Mình là System Administrator và Platform Engineer
                 tại SACOMBANK, vận hành digital banking trên Red Hat OpenShift.
@@ -35,7 +35,7 @@ const focus = [
                 <div><dt>Chứng chỉ</dt><dd>4 chứng chỉ Red Hat</dd></div>
                 <div><dt>Ở</dt><dd>TP. Hồ Chí Minh</dd></div>
             </dl>
-            <ul class="focus">
+            <ul class="focus reveal">
                 {focus.map(f => (
                     <li>
                         <Icon name={f.icon} size={22} class="focus-icon" />

@@ -41,9 +41,110 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (t < 1) requestAnimationFrame(step);
-            else fleet.classList.remove('booting');
+            else {
+                fleet.classList.remove('booting');
+                startLiveness(hosts, counters);
+            }
         }
         requestAnimationFrame(step);
+    }
+
+    // After boot the cluster keeps living: now and then a host does a rolling
+    // restart (counter dips, host goes red, comes back), and hosts near the
+    // pointer lift up.
+    function startLiveness(hosts, counters) {
+        function restartOne() {
+            if (document.hidden) return schedule();
+            const host = hosts[Math.floor(Math.random() * hosts.length)];
+            const kind = host.classList.contains('host-node') ? 'node' : 'vm';
+            const c = counters[kind];
+            host.classList.add('restarting');
+            if (c.el) c.el.textContent = --c.n;
+            setTimeout(() => {
+                host.classList.remove('restarting');
+                if (c.el) c.el.textContent = ++c.n;
+                schedule();
+            }, 900 + Math.random() * 700);
+        }
+        function schedule() { setTimeout(restartOne, 1800 + Math.random() * 2600); }
+        schedule();
+
+        const svg = fleet.querySelector('svg');
+        const pos = hosts.map(h => [parseFloat(h.getAttribute('cx')), parseFloat(h.getAttribute('cy'))]);
+        let frame = 0;
+        svg.addEventListener('pointermove', e => {
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const pt = svg.createSVGPoint();
+                pt.x = e.clientX; pt.y = e.clientY;
+                const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+                hosts.forEach((h, i) => {
+                    const dx = pos[i][0] - p.x, dy = pos[i][1] - p.y;
+                    h.classList.toggle('near', dx * dx + dy * dy < 34 * 34);
+                });
+            });
+        });
+        svg.addEventListener('pointerleave', () => hosts.forEach(h => h.classList.remove('near')));
+    }
+
+    // ========== Plotter reveals ==========
+    const motion = document.documentElement.classList.contains('motion');
+    if (motion && 'IntersectionObserver' in window) {
+        // Clipped elements never report an intersection, so watch the parent instead.
+        const targets = new Map();
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                (targets.get(entry.target) || []).forEach(el => el.classList.add('in'));
+                io.unobserve(entry.target);
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.reveal').forEach(el => {
+            const watch = el.classList.contains('section-title') ? el.parentElement : el;
+            if (!targets.has(watch)) targets.set(watch, []);
+            targets.get(watch).push(el);
+            io.observe(watch);
+        });
+    } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    }
+
+    // Timeline datum line grows with scroll; each role "arrives" as the line reaches it
+    const timeline = document.getElementById('timeline');
+    const jobs = timeline ? Array.from(timeline.querySelectorAll('.job')) : [];
+    function updateTimeline() {
+        if (!timeline) return;
+        if (!motion) { jobs.forEach(j => j.classList.add('reached')); return; }
+        const r = timeline.getBoundingClientRect();
+        const pen = window.innerHeight * 0.62; // where the "pen" sits on screen
+        const p = Math.min(Math.max((pen - r.top) / r.height, 0), 1);
+        timeline.style.setProperty('--progress', p.toFixed(3));
+        jobs.forEach(j => j.classList.toggle('reached', j.getBoundingClientRect().top + 14 < pen));
+    }
+    window.addEventListener('scroll', updateTimeline, { passive: true });
+    window.addEventListener('resize', updateTimeline);
+    updateTimeline();
+
+    // ========== Drafting crosshair ==========
+    const cross = document.querySelector('.crosshair');
+    if (cross && motion && matchMedia('(pointer: fine)').matches) {
+        const label = cross.querySelector('.ch-label');
+        let raf = 0, mx = 0, my = 0;
+        document.addEventListener('pointermove', e => {
+            mx = e.clientX; my = e.clientY;
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+                raf = 0;
+                cross.style.setProperty('--x', mx + 'px');
+                cross.style.setProperty('--y', my + 'px');
+                // page coordinates in millimetres at 96 dpi, like a drafting readout
+                label.textContent = `x ${Math.round((mx + scrollX) * 0.2646)}  y ${Math.round((my + scrollY) * 0.2646)} mm`;
+                cross.classList.add('on');
+            });
+        }, { passive: true });
+        document.addEventListener('pointerleave', () => cross.classList.remove('on'));
+        document.addEventListener('mouseout', e => { if (!e.relatedTarget) cross.classList.remove('on'); });
     }
 
     // ========== Navigation ==========

@@ -9,12 +9,12 @@ const statusLabel = { 'Operational': 'Đang chạy', 'In Progress': 'Đang làm'
 ---
 <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
-        <h2 class="section-title" id="projects-title">Dự án</h2>
+        <h2 class="section-title reveal" id="projects-title">Dự án</h2>
         <div class="projects">
             {projects.map(p => (
                 <article class="project">
                     {p.flow && (
-                        <figure class="drawing">
+                        <figure class="drawing reveal">
                             <ol class="flow" aria-label={`Luồng: ${p.flow.map(f => f.label).join(', ')}`}>
                                 {p.flow.map(step => (
                                     <li class="flow-step">

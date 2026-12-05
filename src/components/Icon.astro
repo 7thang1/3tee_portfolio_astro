@@ -27,9 +27,11 @@ const paths = {
 };
 
 const { name, size = 24, class: className } = Astro.props;
+// pathLength lets CSS "plot" every icon with the same dash maths
+const markup = paths[name].replace(/<(path|rect|circle|ellipse)\b/g, '<$1 pathLength="100"');
 ---
 <svg
-    class={className}
+    class:list={['icon', className]}
     width={size}
     height={size}
     viewBox="0 0 24 24"
@@ -39,5 +41,5 @@ const { name, size = 24, class: className } = Astro.props;
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
-    set:html={paths[name]}
+    set:html={markup}
 />

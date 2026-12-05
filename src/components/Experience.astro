@@ -6,8 +6,8 @@ const rendered = await Promise.all(entries.map(async e => ({ ...e.data, Content:
 ---
 <section class="section" id="experience" aria-labelledby="experience-title">
     <div class="wrap">
-        <h2 class="section-title" id="experience-title">Kinh nghiệm</h2>
-        <ol class="timeline">
+        <h2 class="section-title reveal" id="experience-title">Kinh nghiệm</h2>
+        <ol class="timeline" id="timeline">
             {rendered.map((job, i) => (
                 <li class={`job ${i === 0 ? 'is-current' : ''}`}>
                     <p class="job-period">{job.period}</p>
