@@ -1,17 +1,68 @@
 ---
+import ClusterMap from './ClusterMap.astro';
+import Icon from './Icon.astro';
 import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
-const t = ui[Astro.props.lang].about;
+const { lang } = Astro.props;
+const t = ui[lang].about;
+
+const highlights = [
+    { icon: 'cube', title: 'Container Platform', body: 'OpenShift, Kubernetes, Service Mesh' },
+    { icon: 'queue', title: 'Enterprise Middleware', body: 'IBM MQ, Redis Enterprise, JBoss' },
+    { icon: 'pulse', title: 'Observability', body: 'ELK, APM, Grafana, OpenTelemetry' },
+    { icon: 'terminal', title: 'Linux & OS', body: 'RHEL, CentOS, Ubuntu' },
+] as const;
 ---
-<section class="block wrap" id="about" aria-labelledby="about-title">
-    <h2 class="block-title" id="about-title">{t.title}</h2>
-    <div class="block-body about">
-        <div class="prose">
-            {t.body.map(p => <p>{p}</p>)}
+<section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" id="about-title">{t.title}</h2>
         </div>
-        <dl class="facts">
-            {t.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
+        <div class="about-grid">
+            <div class="about-text">
+                <p class="about-intro">{t.intro}</p>
+                <p>{t.body}</p>
+                <p>{t.edu} <em>"Automate everything, monitor everything, and keep production stable."</em></p>
+                <ul class="about-highlights">
+                    {highlights.map(h => (
+                        <li class="highlight-item">
+                            <span class="highlight-icon art-tile"><Icon name={h.icon} size={18} /></span>
+                            <div>
+                                <strong>{h.title}</strong>
+                                <span>{h.body}</span>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div class="about-terminal">
+                <div class="mini-terminal term">
+                    <div class="mini-terminal-header">
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <span>system_info.sh</span>
+                    </div>
+                    <div class="mini-terminal-body">
+                        <pre><code><span class="t-comment">#!/bin/bash</span>
+<span class="t-variable">NAME</span>=<span class="t-string">"Thi Tan Thinh"</span>
+<span class="t-variable">ALIAS</span>=<span class="t-string">"3tee / just3tee"</span>
+<span class="t-variable">ROLE</span>=<span class="t-string">"System Admin @ SACOMBANK"</span>
+<span class="t-variable">LOCATION</span>=<span class="t-string">"Ho Chi Minh City, Vietnam"</span>
+
+<span class="t-comment"># Core competencies</span>
+<span class="t-variable">SKILLS</span>=(<span class="t-string">"RHEL"</span> <span class="t-string">"OpenShift"</span> <span class="t-string">"K8s"</span>
+    <span class="t-string">"IBM MQ"</span> <span class="t-string">"Redis"</span> <span class="t-string">"Prometheus"</span> <span class="t-string">"ELK"</span>)
+<span class="t-variable">CERTS</span>=<span class="t-string">"4x Red Hat Certified"</span>
+
+<span class="t-command">echo</span> <span class="t-string">"Status: <span class="t-green">OPERATIONAL</span>"</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ClusterMap lang={lang} />
     </div>
 </section>

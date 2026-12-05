@@ -1,12 +1,64 @@
 ---
+import Icon from './Icon.astro';
 import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const t = ui[Astro.props.lang].skills;
+
+const categories = [
+    {
+        icon: 'terminal', title: 'Operating Systems',
+        items: [['RHEL', '#EE0000'], ['Ubuntu', '#E95420'], ['CentOS', '#9CCD2A']],
+    },
+    {
+        icon: 'cube', title: 'Containers & Orchestration',
+        items: [['Docker', '#2496ED'], ['Kubernetes', '#326CE5'], ['Helm', '#EF7B4D'], ['OpenShift Service Mesh 3 (Istio)', '#EE0000']],
+    },
+    {
+        icon: 'queue', title: 'Enterprise Middleware',
+        items: [['IBM MQ', '#054ADA'], ['Redis Enterprise', '#DC382D'], ['JBoss', '#CC0000']],
+    },
+    {
+        icon: 'gear', title: 'IaC & Automation',
+        items: [['Terraform', '#7B42BC'], ['Ansible', '#EE0000']],
+    },
+    {
+        icon: 'loop', title: 'CI/CD Pipeline',
+        items: [['GitLab CI', '#FC6D26'], ['GitHub Actions', '#2088FF'], ['ArgoCD', '#EF7B4D'], ['Jenkins', '#D33833']],
+    },
+    {
+        icon: 'pulse', title: 'Monitoring & Observability',
+        items: [['Prometheus', '#E6522C'], ['Grafana', '#F46800'], ['ELK Stack', '#00BFB3'], ['APM', '#F04E98'], ['OpenTelemetry', '#F5A800']],
+    },
+    {
+        icon: 'globe', title: 'Networking & Security',
+        items: [['Nginx / HAProxy', '#009639'], ['iptables / nftables', '#8892A8']],
+    },
+    {
+        icon: 'code', title: 'Scripting & Programming',
+        items: [['Bash / Shell', '#4EAA25'], ['Python', '#3776AB'], ['Go', '#00ADD8']],
+    },
+];
 ---
-<section class="block wrap" id="skills" aria-labelledby="skills-title">
-    <h2 class="block-title" id="skills-title">{t.title}</h2>
-    <dl class="block-body skills">
-        {t.rows.map(([area, tools]) => <div><dt>{area}</dt><dd>{tools}</dd></div>)}
-    </dl>
+<section class="section section-alt" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" id="skills-title">{t.title}</h2>
+        </div>
+        <div class="skills-grid">
+            {categories.map((cat, i) => (
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <span class="skill-icon art-tile"><Icon name={cat.icon} size={22} /></span>
+                        <h3>{cat.title}</h3>
+                    </div>
+                    <ul class="skill-items">
+                        {cat.items.map(([name, color]) => (
+                            <li class="skill-badge"><span class="skill-dot" style={`--dot-color: ${color}`}></span>{name}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    </div>
 </section>

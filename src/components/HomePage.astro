@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from './Hero.astro';
+import Marquee from './Marquee.astro';
 import About from './About.astro';
 import Skills from './Skills.astro';
 import Experience from './Experience.astro';
@@ -15,6 +16,7 @@ const { lang } = Astro.props;
 
 <Layout lang={lang}>
     <Hero lang={lang} />
+    <Marquee />
     <About lang={lang} />
     <Skills lang={lang} />
     <Experience lang={lang} />

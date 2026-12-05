@@ -9,17 +9,26 @@ const t = ui[lang].experience;
 const entries = (await getCollection('experience', inLang(lang))).sort((a, b) => a.data.order - b.data.order);
 const jobs = await Promise.all(entries.map(async e => ({ ...e.data, Content: (await render(e)).Content })));
 ---
-<section class="block wrap" id="experience" aria-labelledby="experience-title">
-    <h2 class="block-title" id="experience-title">{t.title}</h2>
-    <ol class="block-body jobs">
-        {jobs.map((job, i) => (
-            <li class={`job ${i === 0 ? 'is-current' : ''}`}>
-                <p class="job-period">{job.period}</p>
-                <div>
-                    <h3 class="job-role">{job.role}<span class="job-company">{job.company}</span></h3>
-                    <div class="job-notes"><job.Content /></div>
-                </div>
-            </li>
-        ))}
-    </ol>
+<section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" id="experience-title">{t.title}</h2>
+        </div>
+        <ol class="timeline">
+            {jobs.map((job, index) => (
+                <li class={`timeline-item ${index === 0 ? 'is-current' : ''}`}>
+                    <div class="timeline-marker" aria-hidden="true"><div class="timeline-dot"></div></div>
+                    <article class="timeline-content">
+                        <div class="timeline-meta">
+                            <span class="timeline-period">{job.period}</span>
+                            {index === 0 && <span class="timeline-badge current">{t.current}</span>}
+                        </div>
+                        <h3 class="timeline-title">{job.role}</h3>
+                        <div class="timeline-company">{job.company}</div>
+                        <div class="timeline-details"><job.Content /></div>
+                    </article>
+                </li>
+            ))}
+        </ol>
+    </div>
 </section>

@@ -1,22 +1,38 @@
 ---
-import ClusterMap from './ClusterMap.astro';
 import Icon from './Icon.astro';
 import { ui, email, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = ui[lang].hero;
+const t = ui[Astro.props.lang].hero;
 ---
-<section class="hero wrap" id="top" aria-labelledby="hero-name">
-    <div class="hero-text">
-        <h1 class="hero-name" id="hero-name">Thi Tan Thinh</h1>
-        <p class="hero-role">{t.role}</p>
-        <p class="hero-lede">{t.lede}</p>
-        <ul class="hero-links">
-            <li><a class="button" href={`mailto:${email}`}><Icon name="mail" size={18} />{t.email}</a></li>
-            <li><a class="text-link" href="https://www.linkedin.com/in/tanthinhthi/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a class="text-link" href="https://github.com/just3tee" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
+<section class="hero" id="hero" aria-labelledby="hero-name">
+    <div class="hero-content">
+        <div class="terminal-window term" role="img" aria-label={t.terminal}>
+            <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="terminal-title">3tee@sre-portfolio:~</div>
+            </div>
+            <div class="terminal-body" aria-hidden="true">
+                <div class="terminal-line">
+                    <span class="prompt">$</span>
+                    <span class="command" id="typed-command">cat /etc/profile/just3tee</span>
+                    <span class="cursor-blink">▌</span>
+                </div>
+                <div class="terminal-output" id="terminal-output"></div>
+            </div>
+        </div>
+        <div class="hero-info">
+            <h1 class="hero-name" id="hero-name"><span class="hero-name-line">Thi Tan</span> <span class="hero-name-art">Thinh</span></h1>
+            <p class="hero-role">{t.role}</p>
+            <p class="hero-description">{t.lede}</p>
+            <div class="hero-actions">
+                <a href={`mailto:${email}`} class="btn btn-primary"><Icon name="mail" size={18} />{t.email}</a>
+                <a href="#projects" class="btn btn-secondary">{t.projects}</a>
+            </div>
+        </div>
     </div>
-    <ClusterMap lang={lang} />
 </section>

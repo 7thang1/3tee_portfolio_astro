@@ -2,13 +2,15 @@
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { ui, homePath, langs, type Lang } from '../i18n';
-import '../styles/site.css';
+import '../styles/global.css';
+import '../styles/art.css';
+import '../styles/theme.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 
-const fonts = 'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap';
+const fonts = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap';
 const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 ---
 
@@ -19,7 +21,7 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description}>
-    <meta name="theme-color" content="#1b2128" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0a0e17" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
     {Astro.site && <link rel="canonical" href={abs(homePath[lang])}>}
     {langs.map(l => <link rel="alternate" hreflang={l} href={abs(homePath[l])}>)}
@@ -37,12 +39,15 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href={fonts}>
+    <link rel="preload" as="style" href={fonts}>
+    <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href={fonts}></noscript>
     <script is:inline>
         (function () {
             var root = document.documentElement;
             root.classList.add('js');
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+            // Theme: the visitor's last choice, otherwise the OS setting (dark when it has none)
             var saved = null;
             try { saved = localStorage.getItem('theme'); } catch (e) {}
             root.dataset.theme = saved === 'light' || saved === 'dark' ? saved
@@ -53,11 +58,13 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
 </head>
 <body>
     <a class="skip-link" href="#main">{t.skip}</a>
+
     <Navbar lang={lang} />
     <main id="main">
         <slot />
     </main>
     <Footer lang={lang} />
+
     <script is:inline defer src="/script.js"></script>
 </body>
 </html>

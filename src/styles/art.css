@@ -1,0 +1,308 @@
+/* =============================================
+   Art layer: serif display type, the marquee strip,
+   icon tiles and project pipelines
+   ============================================= */
+
+:root {
+    --font-display: 'Instrument Serif', 'Times New Roman', serif;
+    --accent-pink: #ff7ab6;
+    --gradient-art: linear-gradient(100deg, #00e5ff 0%, #b388ff 35%, #ff7ab6 65%, #ffd740 100%);
+}
+
+/* The tilted marquee is wider than the viewport: clip it instead of scrolling */
+html,
+body {
+    overflow-x: clip;
+}
+
+/* Alternating sections fade in and out instead of hard bands */
+.section-alt {
+    background: linear-gradient(180deg, transparent, var(--alt-bg) 15%, var(--alt-bg) 85%, transparent);
+}
+
+::selection {
+    background: var(--accent-pink);
+    color: #0a0e17;
+}
+
+/* === Hero name: sans + italic serif pairing === */
+.hero-name {
+    font-size: clamp(3rem, 7vw, 6.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--text-primary);
+}
+
+.hero-name-line {
+    display: block;
+}
+
+.hero-name-art {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.18em;
+    letter-spacing: -0.01em;
+    padding-right: 0.12em; /* keep the italic overhang inside the clip */
+}
+
+.hero-description .highlight {
+    color: var(--text-primary);
+    font-weight: 500;
+    background: linear-gradient(transparent 62%, rgba(179, 136, 255, 0.35) 62%);
+    padding: 0 2px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+}
+
+.section-line {
+    margin: 0;
+    width: 100%;
+    max-width: 420px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(179, 136, 255, 0.7), transparent);
+}
+
+/* === Marquee strip === */
+.marquee {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 22px 0;
+    border-block: 1px solid var(--border-color);
+    transform: rotate(-1.5deg) scale(1.03);
+    background: var(--marquee-bg);
+    backdrop-filter: blur(6px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-group {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.marquee-item.is-serif {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    color: var(--text-primary);
+}
+
+.marquee-sep {
+    margin: 0 28px;
+    font-size: 0.6em;
+    color: var(--accent-pink);
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Project / cert titles get the serif voice too */
+.project-title,
+.cert-name,
+.timeline-title,
+.contact-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0;
+}
+
+.project-title { font-size: 1.75rem; line-height: 1.15; }
+.timeline-title { font-size: 1.7rem; line-height: 1.15; }
+.cert-name { font-size: 1.35rem; line-height: 1.25; }
+.contact-heading { font-size: 2.4rem; line-height: 1.1; }
+
+.footer-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+}
+
+/* === Responsive === */
+@media (max-width: 1024px) {
+    .hero-name { text-align: center; }
+}
+
+@media (max-width: 768px) {
+    .section-header {
+        column-gap: 16px;
+        margin-bottom: 48px;
+    }
+    .marquee { padding: 14px 0; }
+    .marquee-sep { margin: 0 18px; }
+}
+
+/* === Motion preferences === */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/* =============================================
+   Illustrations: icon tiles, project pipelines,
+   infrastructure constellation
+   ============================================= */
+
+.art-tile {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(135deg, rgba(0, 229, 255, 0.7), rgba(179, 136, 255, 0.5), rgba(255, 122, 182, 0.7)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 0 24px -8px rgba(179, 136, 255, 0.6);
+}
+
+.skill-icon.art-tile {
+    font-size: 0;
+}
+
+.skill-category:hover .art-tile svg {
+    animation: iconWiggle 0.6s ease;
+}
+
+@keyframes iconWiggle {
+    30% { transform: rotate(-8deg) scale(1.08); }
+    60% { transform: rotate(5deg); }
+}
+
+/* Certification medal */
+.cert-icon svg {
+    color: var(--medal);
+    filter: drop-shadow(0 0 10px rgba(255, 215, 64, 0.35));
+}
+
+/* --- Project pipeline diagram --- */
+.project-flow {
+    display: flex;
+    align-items: flex-start;
+    margin: 4px 0 22px;
+    padding: 18px 10px 14px;
+    border-radius: var(--radius-md);
+    background:
+        radial-gradient(circle at 1px 1px, var(--flow-dot) 1px, transparent 0) 0 0 / 14px 14px,
+        var(--flow-bg);
+    border: 1px dashed rgba(179, 136, 255, 0.25);
+}
+
+.flow-step {
+    flex: 0 0 auto;
+    width: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.flow-icon.art-tile {
+    width: 40px;
+    height: 40px;
+}
+
+.flow-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.flow-note {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.82rem;
+    line-height: 1;
+    color: var(--accent-pink);
+}
+
+.flow-link {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 8px;
+    height: 2px;
+    margin-top: 19px;
+    background: repeating-linear-gradient(90deg, rgba(179, 136, 255, 0.5) 0 4px, transparent 4px 8px);
+}
+
+.flow-link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+    animation: packet 1.8s linear infinite;
+    animation-delay: var(--d, 0s);
+}
+
+@keyframes packet {
+    0%   { left: 0; opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { left: calc(100% - 6px); opacity: 0; }
+}
+
+/* --- About: terminal sits above the cluster heatmap --- */
+.about-terminal .mini-terminal {
+    position: relative;
+    top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-link::after { animation: none; }
+}
+
+.highlight-icon.art-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0;
+}

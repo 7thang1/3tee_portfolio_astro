@@ -1,6 +1,6 @@
 /* =============================================
    3tee portfolio — behaviour
-   The page is complete without this file.
+   The page is complete without this file; everything here is enhancement.
    ============================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========== Theme ==========
     // The inline script in <head> already applied the saved or OS theme before paint.
     const themeBtn = document.getElementById('theme-toggle');
-    const themeColor = { dark: '#1b2128', light: '#e8ebee' };
+    const themeColor = { dark: '#0a0e17', light: '#e8ebee' };
 
     function applyTheme(theme, save) {
         root.dataset.theme = theme;
@@ -29,30 +29,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ========== Navigation ==========
-    const topbar = document.getElementById('topbar');
+    const navbar = document.getElementById('navbar');
     const sections = document.querySelectorAll('main > section');
     const navLinks = document.querySelectorAll('.nav-link');
 
     function onScroll() {
-        topbar.classList.toggle('scrolled', scrollY > 8);
+        navbar.classList.toggle('scrolled', scrollY > 50);
         let current = '';
-        sections.forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
-        navLinks.forEach(l => l.classList.toggle('active', l.dataset.section === current));
+        sections.forEach(section => {
+            if (scrollY >= section.offsetTop - 120) current = section.id;
+        });
+        navLinks.forEach(link => link.classList.toggle('active', link.dataset.section === current));
     }
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    const toggle = document.getElementById('nav-toggle');
-    const menu = document.getElementById('nav-links');
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-links');
+
     function setMenu(open) {
-        menu.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
+        navToggle.classList.toggle('active', open);
+        navMenu.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? navToggle.dataset.labelClose : navToggle.dataset.labelOpen);
     }
-    toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-    navLinks.forEach(l => l.addEventListener('click', () => setMenu(false)));
+    navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
+    navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) { setMenu(false); navToggle.focus(); }
     });
 
     // Switching language keeps the section you were reading
@@ -64,10 +68,93 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ========== Cluster heatmap: load wanders, now and then a rolling restart ==========
+    // ========== Hero terminal ==========
+    const g = s => `<span style="color:#00e676">${s}</span>`;
+    const p = s => `<span style="color:#b388ff">${s}</span>`;
+    const dim = s => `<span style="color:#808ba0">${s}</span>`;
+    const commands = [
+        {
+            cmd: 'cat /etc/profile/just3tee', output: [
+                `<span style="color:#00e5ff;font-weight:bold">Thi Tan Thinh (3tee)</span>`,
+                'System Admin @ SACOMBANK',
+                'Ho Chi Minh City, Vietnam',
+                '',
+                `${p('Platform:')}  Red Hat OpenShift (OCP)`,
+                `${p('Certs:')}     ${g('4x Red Hat Certified')}`,
+                `${p('Stack:')}     RHEL · IBM MQ · Redis · Prometheus`,
+                `${p('Status:')}    ${g('● OPERATIONAL')}`,
+            ],
+        },
+        {
+            cmd: 'oc get nodes', output: [
+                dim('NAME            STATUS   ROLES          VERSION'),
+                `ocp-master-01   ${g('Ready')}    control-plane  v4.15.3`,
+                `ocp-master-02   ${g('Ready')}    control-plane  v4.15.3`,
+                `ocp-master-03   ${g('Ready')}    control-plane  v4.15.3`,
+                `ocp-infra-01    ${g('Ready')}    infra          v4.15.3`,
+                `ocp-worker-01   ${g('Ready')}    worker         v4.15.3`,
+                `ocp-worker-02   ${g('Ready')}    worker         v4.15.3`,
+                dim('… 44 more'),
+                '',
+                g('All banking services operational ✓'),
+            ],
+        },
+        {
+            cmd: 'promtool check rules *.rules', output: [
+                dim('Checking alert rules...'),
+                `  core-banking.rules     ${g('✓ SUCCESS')}  12 rules`,
+                `  payment-gateway.rules  ${g('✓ SUCCESS')}   8 rules`,
+                `  ibm-mq.rules           ${g('✓ SUCCESS')}   5 rules`,
+                `  redis-cluster.rules    ${g('✓ SUCCESS')}   6 rules`,
+            ],
+        },
+    ];
+
+    const typed = document.getElementById('typed-command');
+    const output = document.getElementById('terminal-output');
+
+    function render(lines, stagger) {
+        output.innerHTML = '';
+        lines.forEach((line, i) => {
+            const div = document.createElement('div');
+            div.className = 'output-line';
+            div.innerHTML = line || '&nbsp;';
+            if (stagger) div.style.animationDelay = `${i * 0.06}s`;
+            output.appendChild(div);
+        });
+    }
+
+    if (typed && output) {
+        if (!motion) {
+            render(commands[0].output, false);
+        } else {
+            let index = 0;
+            const run = () => {
+                const { cmd, output: lines } = commands[index];
+                typed.textContent = '';
+                output.innerHTML = '';
+                let i = 0;
+                (function type() {
+                    if (i < cmd.length) {
+                        typed.textContent += cmd[i++];
+                        setTimeout(type, 30 + Math.random() * 50);
+                    } else {
+                        setTimeout(() => {
+                            render(lines, true);
+                            index = (index + 1) % commands.length;
+                            setTimeout(run, lines.length * 60 + 4200);
+                        }, 300);
+                    }
+                })();
+            };
+            setTimeout(run, 600);
+        }
+    }
+
+    // ========== Cluster heatmap: load drifts, now and then a rolling restart ==========
     const map = document.getElementById('cluster-map');
     if (map && motion) {
-        const cells = Array.from(map.querySelectorAll('.cells i'));
+        const cells = Array.from(map.querySelectorAll('.cm-grid i'));
         cells.forEach(c => { c.dataset.base = c.dataset.l; });
         const counters = {
             node: { el: map.querySelector('[data-count="node"]'), n: 50 },
@@ -81,9 +168,10 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let k = 0; k < 10; k++) {
                 const cell = cells[Math.floor(Math.random() * cells.length)];
                 if (cell.classList.contains('restarting')) continue;
-                // stay near the machine's own baseline instead of drifting to noise
+                // wander around the machine's own baseline instead of drifting to noise
                 const base = Number(cell.dataset.base);
-                cell.dataset.l = String(base + (Math.random() < 0.5 ? 0 : (base >= 3 ? -1 : 1)));
+                const l = base + (Math.random() < 0.5 ? 0 : (base >= 3 ? -1 : 1));
+                cell.dataset.l = String(Math.max(0, Math.min(4, l)));
             }
         }, 1400);
 
@@ -97,8 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     setTimeout(() => {
                         cell.classList.remove('restarting');
                         cell.dataset.l = '0';
-                        c.el.textContent = ++c.n;
                         setTimeout(() => { cell.dataset.l = cell.dataset.base; }, 1400);
+                        c.el.textContent = ++c.n;
                     }, 1600 + Math.random() * 800);
                 }
                 restartLater();
@@ -106,17 +194,29 @@ document.addEventListener('DOMContentLoaded', () => {
         })();
     }
 
-    // ========== Copy the email address ==========
-    const copyBtn = document.querySelector('.copy');
+    // ========== Contact form → prefilled email ==========
+    const form = document.getElementById('contact-form');
+    if (form) {
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const data = new FormData(form);
+            const subject = `[Portfolio] ${data.get('subject')} — ${data.get('name')}`;
+            const body = `${data.get('message')}\n\n— ${data.get('name')}`;
+            location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    }
+
+    // Fallback for devices without a mail app: copy the address
+    const copyBtn = document.querySelector('.copy-email');
     const copyStatus = document.querySelector('.copy-status');
     if (copyBtn && copyStatus) {
         let timer = 0;
         copyBtn.addEventListener('click', async () => {
-            const address = copyBtn.dataset.email;
+            const email = copyBtn.dataset.email;
             try {
-                await navigator.clipboard.writeText(address);
+                await navigator.clipboard.writeText(email);
             } catch (e) {
-                const tmp = Object.assign(document.createElement('textarea'), { value: address });
+                const tmp = Object.assign(document.createElement('textarea'), { value: email });
                 tmp.setAttribute('readonly', '');
                 tmp.style.cssText = 'position:fixed;opacity:0';
                 document.body.appendChild(tmp);
