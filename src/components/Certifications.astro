@@ -1,36 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+import { ui, type Lang } from '../i18n';
 
-const certEntries = await getCollection('certifications');
-const sortedCerts = certEntries.sort((a, b) => a.data.order - b.data.order);
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang].certs;
+const certs = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section class="section" id="certifications">
+<section class="section" id="certifications" aria-labelledby="certs-title">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">// 05</span>
-            <h2 class="section-title">Certifications</h2>
+            <h2 class="section-title" id="certs-title">{t.title}</h2>
             <div class="section-line"></div>
         </div>
-        <div class="certs-grid">
-            {
-                sortedCerts.map((entry, index) => {
-                    const { name, issuer, type, icon } = entry.data;
-                    const delay = index * 100;
-                    
-                    return (
-                        <div class="cert-card" data-aos="flip-left" data-aos-delay={delay}>
-                            <div class={`cert-icon ${icon}`}>
-                                <Icon name="medal" size={40} />
-                            </div>
-                            <h3 class="cert-name">{name}</h3>
-                            <span class="cert-issuer">{issuer}</span>
-                            <span class="cert-date">{type}</span>
-                            <div class="cert-badge-glow"></div>
-                        </div>
-                    );
-                })
-            }
-        </div>
+        <ul class="certs-grid">
+            {certs.map(c => (
+                <li class="cert-row">
+                    <Icon name="medal" size={22} class="cert-mark" />
+                    <span class="cert-name">{c.data.name}</span>
+                </li>
+            ))}
+        </ul>
     </div>
 </section>

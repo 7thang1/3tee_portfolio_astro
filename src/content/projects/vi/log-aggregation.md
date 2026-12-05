@@ -1,7 +1,7 @@
 ---
 title: "Log Aggregation Platform"
 status: "In Progress"
-metrics: ["Documents/day: ~1B", "Volume/day: ~1TB"]
+metrics: ["Bản ghi/ngày: ~1 tỉ", "Dung lượng/ngày: ~1TB"]
 techStack: ["Filebeat", "Logstash", "Elasticsearch", "Kibana"]
 flow:
   - { label: "Filebeat", icon: "ship", note: "ship" }
@@ -11,4 +11,4 @@ flow:
 order: 3
 ---
 
-Kiến trúc lại luồng thu thập log từ hàng trăm microservices. Đảm bảo tính toàn vẹn dữ liệu, dễ dàng truy vấn sự cố và phân tích bảo mật.
+Thiết kế lại luồng thu thập log từ hàng trăm microservice: Filebeat gửi log đi, Logstash parse, Elasticsearch lưu, Kibana để tra cứu. Mục tiêu là log về đủ, không mất dòng nào, và tra được nhanh khi xử lý sự cố hay điều tra bảo mật.

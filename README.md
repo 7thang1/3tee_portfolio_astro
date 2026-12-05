@@ -1,9 +1,9 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Thi Tan Thinh — System Administrator & Platform Engineer" width="100%">
+  <img src=".github/assets/preview-hero.jpg" alt="Thi Tan Thinh, System Administrator and Platform Engineer" width="100%">
 </p>
 
 <p align="center">
-  <i>Personal portfolio of a sysadmin who keeps banking platforms boring — in the good way.</i>
+  <i>Personal site of a sysadmin who keeps banking platforms boring, in the good way.</i>
 </p>
 
 <p align="center">
@@ -20,10 +20,6 @@
 ## ✦ &nbsp;*Preview*
 
 <p align="center">
-  <img src=".github/assets/preview-hero.jpg" alt="Hero section" width="100%">
-</p>
-
-<p align="center">
   <img src=".github/assets/preview-projects.jpg" alt="Projects section with pipeline diagrams" width="100%">
 </p>
 
@@ -33,12 +29,16 @@
 
 | | |
 |---|---|
-| **Editorial type** | Inter + JetBrains Mono for the engineering voice, *Instrument Serif* italics for the human one. |
-| **Ambient layer** | Drifting aurora, film grain, tinted particles — all calm, all switched off under `prefers-reduced-motion`. |
-| **Infra constellation** | A generative SVG in *About*: one dot per machine — ~50 OpenShift bare-metal nodes orbiting the control plane, ~200 VMs around them. Seeded, so every build draws the same sky. |
-| **Pipeline diagrams** | Each project can declare a `flow:` in its frontmatter and gets an animated diagram — packets literally travel Filebeat → Logstash → Elastic → Kibana. |
+| **Type** | Inter and JetBrains Mono for most of the page, Instrument Serif italics for section titles and the name. |
+| **Ambient layer** | Slow aurora, film grain and faint particles behind the page, all switched off under `prefers-reduced-motion`. |
+| **Cluster heatmap** | A terminal panel in *About* with one cell per machine: ~50 OpenShift bare-metal nodes and ~200 VMs, shaded by load. Load drifts and the odd host does a rolling restart while the counters dip. The counts are real; the load is illustrative and says so. |
+| **Light & dark** | Dark by default, with a steel-grey light theme beside it. The site follows the OS until you pick one, then remembers your choice. Terminals stay dark in both. |
+| **Two languages** | Vietnamese at `/`, English at `/en/`. The switch keeps the section you were reading. |
+| **Pipeline diagrams** | A project can declare a `flow:` in its frontmatter and gets a pipeline diagram with packets moving between the steps. |
 | **Hand-drawn icons** | One small SVG icon set (`Icon.astro`), no icon library, no CDN. |
 | **Content collections** | Experience, projects and certifications live in Markdown under `src/content/`. |
+| **Contact** | The form opens your mail app with the message filled in (there is no backend), with a copy-the-address fallback. |
+| **Accessibility** | Works without JavaScript, visible keyboard focus, 44px touch targets, WCAG AA text contrast in both themes, `prefers-reduced-motion` respected. |
 
 <br>
 
@@ -48,18 +48,23 @@
 src/
 ├── components/      Hero, About, Skills, Experience, Projects, Certifications, Contact…
 │   ├── Icon.astro       hand-drawn line icons
-│   ├── InfraArt.astro   generative infrastructure constellation
+│   ├── ClusterMap.astro cluster heatmap (About)
+│   ├── HomePage.astro   the page, shared by both languages
 │   └── Marquee.astro    tilted tech-stack ticker
 ├── content/
-│   ├── experience/      one .md per role
-│   ├── projects/        one .md per project (metrics, stack, optional flow / repo)
-│   └── certifications/
-├── layouts/Layout.astro
-├── pages/index.astro
+│   ├── experience/      vi/ and en/, one .md per role
+│   ├── projects/        vi/ and en/, one .md per project (metrics, stack, optional flow / repo)
+│   └── certifications/  shared by both languages
+├── layouts/Layout.astro   <head>, theme bootstrap, Open Graph, hreflang
+├── pages/
+│   ├── index.astro      Vietnamese
+│   └── en/index.astro   English
+├── i18n.ts              UI strings for both languages
 └── styles/
     ├── global.css       base design system
-    └── art.css          the editorial / illustration layer on top
-public/script.js         particles, terminal typing, reveals, card spotlight
+    ├── art.css          the editorial / illustration layer on top
+    └── theme.css        light theme, heatmap, layout and accessibility fixes
+public/script.js         terminal typing, heatmap, theme, navigation, contact form
 ```
 
 <br>
@@ -78,9 +83,13 @@ npm run dev      # http://localhost:4321
 npm run build    # static output in ./dist
 ```
 
+On Vercel the production domain is picked up automatically for absolute Open Graph and hreflang URLs. Elsewhere, set `SITE_URL=https://your.domain` before building.
+
 <br>
 
 ## ✦ &nbsp;*Add a project*
+
+Add the file to both `src/content/projects/vi/` and `src/content/projects/en/`, with the text, metric labels and flow notes in that language. Experience works the same way.
 
 ```markdown
 ---
@@ -88,8 +97,8 @@ title: "Log Aggregation Platform"
 status: "In Progress"            # Operational | In Progress | Completed
 metrics: ["Documents/day: ~1B", "Volume/day: ~1TB"]
 techStack: ["Filebeat", "Logstash", "Elasticsearch", "Kibana"]
-repo: "https://github.com/…"     # optional — shows the GitHub icon
-flow:                            # optional — draws the pipeline
+repo: "https://github.com/…"     # optional, links the project to GitHub
+flow:                            # optional, draws the pipeline
   - { label: "Filebeat", icon: "ship",   note: "ship" }
   - { label: "Logstash", icon: "filter", note: "parse" }
   - { label: "Elastic",  icon: "db",     note: "~1TB/day" }
@@ -111,5 +120,5 @@ Available flow icons: `server` `ship` `filter` `db` `chart` `gear` `cluster` `sy
   <a href="https://www.linkedin.com/in/tanthinhthi/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://github.com/just3tee">GitHub</a>
   <br>
-  <sub><i>Ho Chi Minh City — all systems operational.</i></sub>
+  <sub><i>Ho Chi Minh City</i></sub>
 </p>

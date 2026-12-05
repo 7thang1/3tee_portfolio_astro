@@ -11,4 +11,4 @@ flow:
 order: 1
 ---
 
-Hệ thống tự động hóa quá trình deploy cụm OpenShift từ bare-metal đến production-ready. Tích hợp sẵn các cấu hình bảo mật và giám sát theo chuẩn của ngân hàng.
+Automated OpenShift cluster builds, from an empty bare-metal server to a cluster ready for production. Every new cluster comes up with the bank's security and monitoring baseline already in place.
