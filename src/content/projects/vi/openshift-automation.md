@@ -11,4 +11,4 @@ flow:
 order: 1
 ---
 
-Hệ thống tự động hóa quá trình deploy cụm OpenShift từ bare-metal đến production-ready. Tích hợp sẵn các cấu hình bảo mật và giám sát theo chuẩn của ngân hàng.
+Tự động dựng cụm OpenShift từ máy bare-metal trống đến lúc chạy được production. Cụm dựng xong đã có sẵn cấu hình bảo mật và giám sát theo chuẩn của ngân hàng.

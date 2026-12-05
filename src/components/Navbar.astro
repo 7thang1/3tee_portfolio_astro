@@ -8,29 +8,24 @@ const t = ui[lang].nav;
 const other: Lang = lang === 'vi' ? 'en' : 'vi';
 const links = ['about', 'skills', 'experience', 'projects', 'certifications', 'contact'] as const;
 ---
-<nav class="navbar" id="navbar" aria-label={t.label}>
-    <div class="nav-container">
-        <a href="#hero" class="nav-logo" aria-label={t.home}>
-            <span class="logo-bracket" aria-hidden="true">[</span>
-            <span class="logo-text">3tee</span>
-            <span class="logo-cursor" aria-hidden="true">_</span>
-            <span class="logo-bracket" aria-hidden="true">]</span>
-        </a>
+<header class="topbar" id="topbar">
+    <nav class="wrap topbar-inner" aria-label={t.label}>
+        <a href="#top" class="brand" aria-label={t.home}>3tee</a>
         <div class="nav-links" id="nav-links">
             {links.map(id => <a href={`#${id}`} class="nav-link" data-section={id}>{t[id]}</a>)}
         </div>
         <div class="nav-tools">
-            <a class="nav-tool lang-switch" href={homePath[other]} hreflang={other} lang={other}
+            <a class="tool lang-switch" href={homePath[other]} hreflang={other} lang={other}
                 aria-label={`${other.toUpperCase()}, ${t.switchLang}`}>{other.toUpperCase()}</a>
-            <button class="nav-tool theme-toggle" id="theme-toggle" type="button"
+            <button class="tool theme-toggle" id="theme-toggle" type="button"
                 aria-label={t.toLight} data-label-light={t.toLight} data-label-dark={t.toDark}>
                 <Icon name="sun" size={18} class="icon-sun" />
                 <Icon name="moon" size={18} class="icon-moon" />
             </button>
-            <button class="nav-toggle" id="nav-toggle" type="button" aria-label={t.open} aria-expanded="false"
+            <button class="tool nav-toggle" id="nav-toggle" type="button" aria-label={t.open} aria-expanded="false"
                 aria-controls="nav-links" data-label-open={t.open} data-label-close={t.close}>
-                <span></span><span></span><span></span>
+                <span></span><span></span>
             </button>
         </div>
-    </div>
-</nav>
+    </nav>
+</header>

@@ -1,7 +1,7 @@
 ---
 role: "System Administrator Specialist"
 company: "SACOMBANK"
-period: "Feb 2025 — Present"
+period: "Feb 2025–Present"
 order: 1
 ---
 

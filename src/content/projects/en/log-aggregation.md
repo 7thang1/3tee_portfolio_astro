@@ -11,4 +11,4 @@ flow:
 order: 3
 ---
 
-Redesigning how logs are collected from hundreds of microservices: Filebeat ships them, Logstash parses them, Elasticsearch stores them and Kibana is where they get searched. The goal is that every log arrives, none are dropped, and they can be searched quickly during an incident or a security investigation.
+A redesign of how logs get collected from hundreds of microservices: Filebeat ships them, Logstash parses them, Elasticsearch stores them and Kibana is where people search them. The goal is that no log goes missing and any of them can be found quickly during an incident or a security investigation.

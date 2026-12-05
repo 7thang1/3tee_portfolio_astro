@@ -9,60 +9,39 @@ const t = ui[lang].projects;
 
 const entries = (await getCollection('projects', inLang(lang))).sort((a, b) => a.data.order - b.data.order);
 const projects = await Promise.all(entries.map(async e => ({ ...e.data, Content: (await render(e)).Content })));
-const statusClass = { 'Operational': 'status-green', 'Completed': 'status-blue', 'In Progress': 'status-yellow' } as const;
+const statusKey = { 'Operational': 'up', 'In Progress': 'wip', 'Completed': 'done' } as const;
 ---
-<section class="section section-alt" id="projects" aria-labelledby="projects-title">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title" id="projects-title">{t.title}</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="projects-grid">
-            {projects.map((p, index) => (
-                <article class="project-card" data-aos="fade-up" data-aos-delay={index * 100 || undefined}>
-                    <div class="project-card-header">
-                        <div class="project-status">
-                            <span class={`status-dot ${statusClass[p.status]}`} aria-hidden="true"></span>
-                            <span>{t.status[p.status]}</span>
-                        </div>
-                        {p.repo && (
-                            <a href={p.repo} target="_blank" rel="noopener" class="project-link" aria-label={t.repo}>
-                                <Icon name="github" size={20} />
-                            </a>
-                        )}
-                    </div>
-                    <h3 class="project-title">{p.title}</h3>
-                    <div class="project-description"><p.Content /></div>
-                    {p.flow && (
-                        <ol class="project-flow" aria-label={`${t.pipeline}: ${p.flow.map(f => f.label).join(' → ')}`}>
-                            {p.flow.map((step, i) => (
-                                <>
-                                    {i > 0 && <li class="flow-link" aria-hidden="true" style={`--d: ${i * 0.45}s`}></li>}
-                                    <li class="flow-step">
-                                        <span class="flow-icon art-tile"><Icon name={step.icon} size={20} /></span>
-                                        <span class="flow-label">{step.label}</span>
-                                        {step.note && <span class="flow-note">{step.note}</span>}
-                                    </li>
-                                </>
-                            ))}
-                        </ol>
-                    )}
-                    <dl class="project-metrics">
-                        {p.metrics.map(metric => {
-                            const [label, value] = metric.split(': ');
-                            return (
-                                <div class="metric">
-                                    <dt class="metric-label">{value ? label : ''}</dt>
-                                    <dd class="metric-value">{value ?? label}</dd>
-                                </div>
-                            );
-                        })}
-                    </dl>
-                    <ul class="project-tech">
-                        {p.techStack.map(tech => <li>{tech}</li>)}
-                    </ul>
-                </article>
-            ))}
-        </div>
+<section class="block wrap" id="projects" aria-labelledby="projects-title">
+    <h2 class="block-title" id="projects-title">{t.title}</h2>
+    <div class="block-body projects">
+        {projects.map(p => (
+            <article class="project">
+                <header class="project-head">
+                    <h3 class="project-title">
+                        {p.repo ? <a href={p.repo} target="_blank" rel="noopener">{p.title}</a> : p.title}
+                    </h3>
+                    <p class={`status status-${statusKey[p.status]}`}>{t.status[p.status]}</p>
+                </header>
+                <div class="project-desc"><p.Content /></div>
+                {p.flow && (
+                    <ol class="flow" aria-label={`${t.pipeline}: ${p.flow.map(f => f.label).join(', ')}`}>
+                        {p.flow.map(step => (
+                            <li>
+                                <Icon name={step.icon} size={18} />
+                                <span class="flow-label">{step.label}</span>
+                                {step.note && <span class="flow-note">{step.note}</span>}
+                            </li>
+                        ))}
+                    </ol>
+                )}
+                <dl class="metrics">
+                    {p.metrics.map(metric => {
+                        const [label, value] = metric.split(': ');
+                        return <div><dt>{value ? label : ''}</dt><dd>{value ?? label}</dd></div>;
+                    })}
+                </dl>
+                <p class="project-stack">{p.techStack.join(', ')}</p>
+            </article>
+        ))}
     </div>
 </section>

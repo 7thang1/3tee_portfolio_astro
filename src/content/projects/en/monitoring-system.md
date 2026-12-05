@@ -11,4 +11,4 @@ flow:
 order: 2
 ---
 
-One place to watch the whole virtualised and container estate. Alerts go out by email, Slack and SMS on thresholds that have been tuned over time.
+One place to watch the whole virtualised and container estate. Alerts go out by email, Slack and SMS on tuned thresholds.

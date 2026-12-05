@@ -1,30 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
-import Icon from './Icon.astro';
 import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const t = ui[Astro.props.lang].certs;
 const certs = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section class="section" id="certifications" aria-labelledby="certs-title">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title" id="certs-title">{t.title}</h2>
-            <div class="section-line"></div>
-        </div>
-        <ul class="certs-grid">
-            {certs.map((c, index) => (
-                <li class="cert-card" data-aos="fade-up" data-aos-delay={(index % 2) * 100 || undefined}>
-                    <div class={`cert-icon ${c.data.icon}`} aria-hidden="true">
-                        <Icon name="medal" size={30} />
-                    </div>
-                    <div class="cert-text">
-                        <h3 class="cert-name">{c.data.name}</h3>
-                        <span class="cert-issuer">{c.data.issuer}</span>
-                    </div>
-                </li>
-            ))}
-        </ul>
-    </div>
+<section class="block wrap" id="certifications" aria-labelledby="certs-title">
+    <h2 class="block-title" id="certs-title">{t.title}</h2>
+    <ul class="block-body certs">
+        {certs.map(c => <li>{c.data.name}</li>)}
+    </ul>
 </section>
