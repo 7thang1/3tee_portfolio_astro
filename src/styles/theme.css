@@ -365,24 +365,24 @@ html:not(.js) .form-fallback { display: none; }
 .highlight-item,
 .highlight-item:hover { padding: 0; background: none; border: 0; transform: none; }
 
-/* Skills: cards sized by their content, packed like a masonry wall */
+/* Skills: two even columns; wide cards keep chips on one or two lines */
 .skills-grid {
-    display: block;
-    columns: 4 230px;
-    column-gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+@media (max-width: 768px) {
+    .skills-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .skill-category,
 .skill-category:hover {
-    display: inline-block;
-    width: 100%;
-    margin: 0 0 18px;
-    padding: 20px 20px 18px;
+    margin: 0;
+    padding: 20px 22px;
     background: rgba(22, 29, 47, 0.55);
     border: 1px solid var(--border-color);
     border-radius: 14px;
     box-shadow: none;
     transform: none;
-    break-inside: avoid;
     backdrop-filter: blur(6px);
 }
 .skill-category:hover { border-color: var(--border-glow); }
