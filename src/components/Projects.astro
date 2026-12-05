@@ -1,79 +1,68 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Icon from './Icon.astro';
+import { ui, inLang, type Lang } from '../i18n';
 
-const projectEntries = await getCollection('projects');
-const sortedProjects = projectEntries.sort((a, b) => a.data.order - b.data.order);
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].projects;
+
+const entries = (await getCollection('projects', inLang(lang))).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(entries.map(async e => ({ ...e.data, Content: (await render(e)).Content })));
+const statusClass = { 'Operational': 'status-green', 'Completed': 'status-blue', 'In Progress': 'status-yellow' } as const;
 ---
-<section class="section section-alt" id="projects">
+<section class="section section-alt" id="projects" aria-labelledby="projects-title">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">// 04</span>
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 class="section-title" id="projects-title">{t.title}</h2>
             <div class="section-line"></div>
         </div>
         <div class="projects-grid">
-            {
-                sortedProjects.map(async (entry, index) => {
-                    const { title, status, metrics, techStack, repo, flow } = entry.data;
-                    const { Content } = await render(entry);
-                    const delay = index * 100;
-                    
-                    const statusClass = status === 'Operational' ? 'status-green' : (status === 'Completed' ? 'status-blue' : 'status-yellow');
-
-                    return (
-                        <div class="project-card" data-aos="zoom-in" data-aos-delay={delay}>
-                            <div class="project-card-header">
-                                <div class="project-status">
-                                    <span class={`status-dot ${statusClass}`}></span>
-                                    <span>{status}</span>
-                                </div>
-                                {repo && (
-                                <div class="project-links">
-                                    <a href={repo} target="_blank" rel="noopener" class="project-link" title="GitHub" aria-label="View project on GitHub">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                        </svg>
-                                    </a>
-                                </div>
-                                )}
-                            </div>
-                            <h3 class="project-title">{title}</h3>
-                            <div class="project-description">
-                                <Content />
-                            </div>
-                            {flow && (
-                                <div class="project-flow" role="img" aria-label={`Pipeline: ${flow.map(f => f.label).join(' → ')}`}>
-                                    {flow.map((step, i) => (
-                                        <>
-                                            {i > 0 && <span class="flow-link" style={`--d: ${i * 0.45}s`}></span>}
-                                            <div class="flow-step">
-                                                <span class="flow-icon art-tile"><Icon name={step.icon} size={20} /></span>
-                                                <span class="flow-label">{step.label}</span>
-                                                {step.note && <span class="flow-note">{step.note}</span>}
-                                            </div>
-                                        </>
-                                    ))}
-                                </div>
-                            )}
-                            <div class="project-metrics">
-                                {metrics.map(metric => {
-                                    const parts = metric.split(': ');
-                                    return (
-                                        <div class="metric">
-                                            <span class="metric-value">{parts[1] || metric}</span>
-                                            <span class="metric-label">{parts[0] || ""}</span>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                            <div class="project-tech">
-                                {techStack.map(tech => <span>{tech}</span>)}
-                            </div>
+            {projects.map((p, index) => (
+                <article class="project-card" data-aos="fade-up" data-aos-delay={index * 100 || undefined}>
+                    <div class="project-card-header">
+                        <div class="project-status">
+                            <span class={`status-dot ${statusClass[p.status]}`} aria-hidden="true"></span>
+                            <span>{t.status[p.status]}</span>
                         </div>
-                    );
-                })
-            }
+                        {p.repo && (
+                            <a href={p.repo} target="_blank" rel="noopener" class="project-link" aria-label={t.repo}>
+                                <Icon name="github" size={20} />
+                            </a>
+                        )}
+                    </div>
+                    <h3 class="project-title">{p.title}</h3>
+                    <div class="project-description"><p.Content /></div>
+                    {p.flow && (
+                        <ol class="project-flow" aria-label={`${t.pipeline}: ${p.flow.map(f => f.label).join(' → ')}`}>
+                            {p.flow.map((step, i) => (
+                                <>
+                                    {i > 0 && <li class="flow-link" aria-hidden="true" style={`--d: ${i * 0.45}s`}></li>}
+                                    <li class="flow-step">
+                                        <span class="flow-icon art-tile"><Icon name={step.icon} size={20} /></span>
+                                        <span class="flow-label">{step.label}</span>
+                                        {step.note && <span class="flow-note">{step.note}</span>}
+                                    </li>
+                                </>
+                            ))}
+                        </ol>
+                    )}
+                    <dl class="project-metrics">
+                        {p.metrics.map(metric => {
+                            const [label, value] = metric.split(': ');
+                            return (
+                                <div class="metric">
+                                    <dt class="metric-label">{value ? label : ''}</dt>
+                                    <dd class="metric-value">{value ?? label}</dd>
+                                </div>
+                            );
+                        })}
+                    </dl>
+                    <ul class="project-tech">
+                        {p.techStack.map(tech => <li>{tech}</li>)}
+                    </ul>
+                </article>
+            ))}
         </div>
     </div>
 </section>

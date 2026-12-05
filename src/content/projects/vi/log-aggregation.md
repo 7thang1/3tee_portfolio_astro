@@ -1,13 +1,13 @@
 ---
 title: "Log Aggregation Platform"
 status: "In Progress"
-metrics: ["Documents/day: ~1B", "Volume/day: ~1TB"]
+metrics: ["Bản ghi/ngày: ~1 tỉ", "Dung lượng/ngày: ~1TB"]
 techStack: ["Filebeat", "Logstash", "Elasticsearch", "Kibana"]
 flow:
-  - { label: "Filebeat", icon: "ship", note: "ship" }
-  - { label: "Logstash", icon: "filter", note: "parse" }
-  - { label: "Elastic", icon: "db", note: "~1TB/day" }
-  - { label: "Kibana", icon: "chart", note: "query" }
+  - { label: "Filebeat", icon: "ship", note: "gửi" }
+  - { label: "Logstash", icon: "filter", note: "phân tích" }
+  - { label: "Elastic", icon: "db", note: "~1TB/ngày" }
+  - { label: "Kibana", icon: "chart", note: "tra cứu" }
 order: 3
 ---
 

@@ -35,10 +35,14 @@
 |---|---|
 | **Editorial type** | Inter + JetBrains Mono for the engineering voice, *Instrument Serif* italics for the human one. |
 | **Ambient layer** | Drifting aurora, film grain, tinted particles — all calm, all switched off under `prefers-reduced-motion`. |
-| **Infra constellation** | A generative SVG in *About*: one dot per machine — ~50 OpenShift bare-metal nodes orbiting the control plane, ~200 VMs around them. Seeded, so every build draws the same sky. |
+| **Cluster heatmap** | A terminal panel in *About* with one cell per machine: ~50 OpenShift bare-metal nodes and ~200 VMs, shaded by load. Load drifts and the odd host does a rolling restart while the counters dip. The counts are real; the load is illustrative and says so. |
+| **Light & dark** | Dark by default, a daylight theme alongside it. Follows the OS until you pick one, then remembers. Terminals stay dark in both. |
+| **Two languages** | Vietnamese at `/`, English at `/en/`. The switch keeps the section you were reading. |
 | **Pipeline diagrams** | Each project can declare a `flow:` in its frontmatter and gets an animated diagram — packets literally travel Filebeat → Logstash → Elastic → Kibana. |
 | **Hand-drawn icons** | One small SVG icon set (`Icon.astro`), no icon library, no CDN. |
 | **Content collections** | Experience, projects and certifications live in Markdown under `src/content/`. |
+| **Contact** | The form opens your mail app with the message filled in (there is no backend), with a copy-the-address fallback. |
+| **Accessibility** | Works without JavaScript, visible keyboard focus, 44px touch targets, WCAG AA text contrast in both themes, `prefers-reduced-motion` respected. |
 
 <br>
 
@@ -48,18 +52,23 @@
 src/
 ├── components/      Hero, About, Skills, Experience, Projects, Certifications, Contact…
 │   ├── Icon.astro       hand-drawn line icons
-│   ├── InfraArt.astro   generative infrastructure constellation
+│   ├── ClusterMap.astro cluster heatmap (About)
+│   ├── HomePage.astro   the page, shared by both languages
 │   └── Marquee.astro    tilted tech-stack ticker
 ├── content/
-│   ├── experience/      one .md per role
-│   ├── projects/        one .md per project (metrics, stack, optional flow / repo)
-│   └── certifications/
-├── layouts/Layout.astro
-├── pages/index.astro
+│   ├── experience/      vi/ and en/, one .md per role
+│   ├── projects/        vi/ and en/, one .md per project (metrics, stack, optional flow / repo)
+│   └── certifications/  shared by both languages
+├── layouts/Layout.astro   <head>, theme bootstrap, Open Graph, hreflang
+├── pages/
+│   ├── index.astro      Vietnamese
+│   └── en/index.astro   English
+├── i18n.ts              UI strings for both languages
 └── styles/
     ├── global.css       base design system
-    └── art.css          the editorial / illustration layer on top
-public/script.js         particles, terminal typing, reveals, card spotlight
+    ├── art.css          the editorial / illustration layer on top
+    └── theme.css        light theme, heatmap, accessibility fixes
+public/script.js         particles, terminal typing, heatmap, reveals, theme, contact form
 ```
 
 <br>
@@ -78,9 +87,13 @@ npm run dev      # http://localhost:4321
 npm run build    # static output in ./dist
 ```
 
+On Vercel the production domain is picked up automatically for absolute Open Graph and hreflang URLs. Elsewhere, set `SITE_URL=https://your.domain` before building.
+
 <br>
 
 ## ✦ &nbsp;*Add a project*
+
+Add the file to both `src/content/projects/vi/` and `src/content/projects/en/`, with the text, metric labels and flow notes in that language. Experience works the same way.
 
 ```markdown
 ---

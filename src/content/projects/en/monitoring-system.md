@@ -11,4 +11,4 @@ flow:
 order: 2
 ---
 
-Xây dựng hệ thống giám sát tập trung cho toàn bộ hạ tầng ảo hóa và container. Cảnh báo tự động đa kênh (Email, Slack, SMS) với các rule threshold được tối ưu hóa.
+One place to watch the whole virtualised and container estate. Alerts go out by email, Slack and SMS on thresholds that have been tuned over time.
