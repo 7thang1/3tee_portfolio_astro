@@ -1,0 +1,19 @@
+---
+const items = [
+    'Red Hat OpenShift', 'Kubernetes', 'RHEL', 'IBM MQ', 'Redis Enterprise',
+    'Prometheus', 'Elasticsearch', 'Ansible', 'ArgoCD', 'Terraform',
+];
+---
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        {[0, 1].map(() => (
+            <div class="marquee-group">
+                {items.map((item, i) => (
+                    <span class={`marquee-item ${i % 2 ? 'is-serif' : ''}`}>
+                        {item}<span class="marquee-sep">✦</span>
+                    </span>
+                ))}
+            </div>
+        ))}
+    </div>
+</div>

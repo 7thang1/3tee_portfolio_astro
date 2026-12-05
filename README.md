@@ -1,9 +1,9 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Thi Tan Thinh, System Administrator and Platform Engineer" width="100%">
+  <img src=".github/assets/banner.svg" alt="Thi Tan Thinh — System Administrator & Platform Engineer" width="100%">
 </p>
 
 <p align="center">
-  <i>Personal portfolio of a sysadmin who keeps banking platforms boring, in the good way.</i>
+  <i>Personal portfolio of a sysadmin who keeps banking platforms boring — in the good way.</i>
 </p>
 
 <p align="center">
@@ -33,17 +33,12 @@
 
 | | |
 |---|---|
-| Cyanotype blueprint | A Prussian-blue drafting sheet with a 24/120px grid, paper texture and a sheet border. Amber marks things that are up and Ready, and nothing else. |
-| The fleet | The hero draws the real infrastructure with one mark per machine: about 50 OpenShift bare-metal nodes around the control plane and about 200 VMs outside them. On load the hosts come up from the centre outwards while the counters climb. Afterwards the cluster keeps moving: rings turn, packets travel out to the nodes, a host now and then restarts and the counter dips, and hosts near the pointer lift up. |
-| Pen-plotter reveals | As you scroll, icons are drawn stroke by stroke, section titles wipe in over a baseline, the skills table is ruled row by row, and the experience timeline grows with the scroll position. |
-| Type | Fraunces for everything a person reads, IBM Plex Mono where a machine is talking. |
-| Drawings | Skills are a bill of materials, experience sits on a datum line, and each project is a pipeline drawing built from `flow:` in its frontmatter. Packets run between the stages. |
-| Icons | One small hand-drawn SVG set in `Icon.astro`. There is no icon library or CDN. |
-| Light & dark | Dark is the cyanotype; light is a whiteprint, Prussian ink on cream drafting paper. It follows the OS until you pick one with the toggle, and remembers your choice. |
-| Two languages | Vietnamese at `/`, English at `/en/`. The switch keeps the section you were reading. |
-| Contact | The form opens your mail app with the message already filled in, and there is a copy-the-address button for devices without one. |
-| Link previews | Open Graph images per language (`public/og-vi.jpg`, `public/og-en.jpg`). |
-| Accessibility | The page works without JavaScript, keyboard focus is visible, `prefers-reduced-motion` turns the animation off, and there is no horizontal scroll down to 390px. |
+| **Editorial type** | Inter + JetBrains Mono for the engineering voice, *Instrument Serif* italics for the human one. |
+| **Ambient layer** | Drifting aurora, film grain, tinted particles — all calm, all switched off under `prefers-reduced-motion`. |
+| **Infra constellation** | A generative SVG in *About*: one dot per machine — ~50 OpenShift bare-metal nodes orbiting the control plane, ~200 VMs around them. Seeded, so every build draws the same sky. |
+| **Pipeline diagrams** | Each project can declare a `flow:` in its frontmatter and gets an animated diagram — packets literally travel Filebeat → Logstash → Elastic → Kibana. |
+| **Hand-drawn icons** | One small SVG icon set (`Icon.astro`), no icon library, no CDN. |
+| **Content collections** | Experience, projects and certifications live in Markdown under `src/content/`. |
 
 <br>
 
@@ -52,20 +47,19 @@
 ```text
 src/
 ├── components/      Hero, About, Skills, Experience, Projects, Certifications, Contact…
-│   ├── Fleet.astro      blueprint drawing of the fleet (hero)
-│   └── Icon.astro       hand-drawn line icons
+│   ├── Icon.astro       hand-drawn line icons
+│   ├── InfraArt.astro   generative infrastructure constellation
+│   └── Marquee.astro    tilted tech-stack ticker
 ├── content/
-│   ├── experience/      vi/ and en/, one .md per role
-│   ├── projects/        vi/ and en/, one .md per project (metrics, stack, optional flow / repo)
-│   └── certifications/  shared by both languages
-├── layouts/Layout.astro   <head>, theme bootstrap, Open Graph, hreflang
-├── pages/
-│   ├── index.astro      Vietnamese
-│   └── en/index.astro   English
-├── i18n.ts              shared UI strings for both languages
+│   ├── experience/      one .md per role
+│   ├── projects/        one .md per project (metrics, stack, optional flow / repo)
+│   └── certifications/
+├── layouts/Layout.astro
+├── pages/index.astro
 └── styles/
-    └── blueprint.css    the whole design system
-public/script.js         fleet animation, scroll reveals, crosshair, navigation, theme, contact form
+    ├── global.css       base design system
+    └── art.css          the editorial / illustration layer on top
+public/script.js         particles, terminal typing, reveals, card spotlight
 ```
 
 <br>
@@ -84,13 +78,9 @@ npm run dev      # http://localhost:4321
 npm run build    # static output in ./dist
 ```
 
-On Vercel the production domain is picked up automatically for absolute Open Graph and hreflang URLs. Elsewhere, set `SITE_URL=https://your.domain` before building.
-
 <br>
 
 ## ✦ &nbsp;*Add a project*
-
-Add the same file twice, in `src/content/projects/vi/` and `src/content/projects/en/`, with the text, metrics labels and flow notes in that language. Experience works the same way.
 
 ```markdown
 ---
@@ -121,5 +111,5 @@ Available flow icons: `server` `ship` `filter` `db` `chart` `gear` `cluster` `sy
   <a href="https://www.linkedin.com/in/tanthinhthi/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://github.com/just3tee">GitHub</a>
   <br>
-  <sub><i>Ho Chi Minh City. All systems operational.</i></sub>
+  <sub><i>Ho Chi Minh City — all systems operational.</i></sub>
 </p>
