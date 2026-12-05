@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
             this.speedX = (Math.random() - 0.5) * 0.4;
             this.speedY = (Math.random() - 0.5) * 0.4;
             this.opacity = Math.random() * 0.4 + 0.1;
+            this.rgb = ['0, 229, 255', '179, 136, 255', '255, 122, 182'][Math.floor(Math.random() * 3)];
         }
         update() {
             this.x += this.speedX;
@@ -38,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 229, 255, ${this.opacity})`;
+            ctx.fillStyle = `rgba(${this.rgb}, ${this.opacity})`;
             ctx.fill();
         }
     }
@@ -343,6 +344,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 3000);
         }, 1500);
     });
+
+
+    // ========== Cursor Spotlight on Cards ==========
+    document.querySelectorAll('.project-card, .skill-category, .cert-card, .timeline-content, .stat-item, .highlight-item, .contact-item')
+        .forEach(card => {
+            card.classList.add('spotlight');
+            card.addEventListener('pointermove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+        });
 
 
     // ========== Smooth Scroll for Nav Links ==========
