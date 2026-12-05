@@ -1,8 +1,8 @@
 ---
 title: "Log Aggregation Platform"
 status: "In Progress"
-metrics: ["Logs/day: 50GB+", "Retention: 90d"]
-techStack: ["Fluentd", "Kafka", "Elasticsearch", "Go"]
+metrics: ["Documents/day: ~1B", "Volume/day: ~1TB"]
+techStack: ["Filebeat", "Logstash", "Elasticsearch"]
 order: 3
 ---
 
