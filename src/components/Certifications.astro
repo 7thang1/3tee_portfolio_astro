@@ -1,12 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 
 const certs = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
 ---
 <section class="section" id="certifications" aria-labelledby="certs-title">
     <div class="wrap">
-        <h2 class="section-title reveal" id="certs-title">Chứng chỉ</h2>
+        <h2 class="section-title reveal" id="certs-title">{lang === 'vi' ? 'Chứng chỉ' : 'Certifications'}</h2>
         <ul class="certs reveal">
             {certs.map(c => (
                 <li class="cert">

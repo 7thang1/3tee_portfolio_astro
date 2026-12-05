@@ -11,4 +11,4 @@ flow:
 order: 3
 ---
 
-Thiết kế lại luồng thu thập log từ hàng trăm microservices: Filebeat gửi log đi, Logstash parse, Elasticsearch lưu, Kibana để tra cứu. Mục tiêu là log về đủ, không rơi rớt, và tra được nhanh khi xử lý sự cố hay phân tích bảo mật.
+Redesigning how logs are collected from hundreds of microservices: Filebeat ships them, Logstash parses them, Elasticsearch stores them and Kibana is where they get searched. The goal is that every log arrives, none are dropped, and they can be searched quickly during an incident or a security investigation.

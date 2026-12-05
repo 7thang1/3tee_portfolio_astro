@@ -1,7 +1,7 @@
 ---
 role: "Cloud Engineer"
 company: "ACB"
-period: "Sep 2023 — Mar 2024"
+period: "09/2023 — 03/2024"
 order: 3
 ---
 

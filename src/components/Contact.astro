@@ -1,6 +1,43 @@
 ---
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const email = 'tanthinhthi@gmail.com';
+const copy = {
+    vi: {
+        title: 'Liên hệ',
+        lede: 'Đang tìm người cho mảng infrastructure, platform hay SRE, hoặc chỉ muốn trao đổi về OpenShift? Cứ nhắn cho mình.',
+        facts: [['Ở', 'TP. Hồ Chí Minh, Việt Nam'], ['Hình thức', 'Remote hoặc on-site'], ['Phản hồi', 'Trong vòng 24 giờ']],
+        name: 'Tên bạn',
+        subject: 'Chủ đề',
+        subjects: ['Cơ hội việc làm', 'Tư vấn', 'Hợp tác', 'Khác'],
+        message: 'Nội dung',
+        submit: 'Soạn email',
+        hint: 'Nút này mở ứng dụng email của bạn với nội dung đã điền sẵn.',
+        fallback: 'Máy bạn không có ứng dụng email?',
+        copyEmail: `Sao chép ${email}`,
+        copied: 'Đã sao chép địa chỉ email',
+    },
+    en: {
+        title: 'Contact',
+        lede: 'Hiring for infrastructure, platform or SRE, or just want to talk OpenShift? Drop me a line.',
+        facts: [['Based in', 'Ho Chi Minh City, Vietnam'], ['Work', 'Remote or on-site'], ['Replies', 'Within 24 hours']],
+        name: 'Your name',
+        subject: 'Topic',
+        subjects: ['Job opportunity', 'Consulting', 'Collaboration', 'Something else'],
+        message: 'Message',
+        submit: 'Write the email',
+        hint: 'This opens your email app with the message filled in.',
+        fallback: 'No email app on this device?',
+        copyEmail: `Copy ${email}`,
+        copied: 'Email address copied',
+    },
+}[lang];
+
 const channels = [
-    { label: 'Email', value: 'tanthinhthi@gmail.com', href: 'mailto:tanthinhthi@gmail.com' },
+    { label: 'Email', value: email, href: `mailto:${email}` },
     { label: 'LinkedIn', value: 'linkedin.com/in/tanthinhthi', href: 'https://www.linkedin.com/in/tanthinhthi/' },
     { label: 'GitHub', value: 'github.com/just3tee', href: 'https://github.com/just3tee' },
 ];
@@ -8,11 +45,8 @@ const channels = [
 <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
         <div class="contact-copy">
-            <h2 class="section-title reveal" id="contact-title">Liên hệ</h2>
-            <p class="contact-lede">
-                Đang tìm người cho mảng infrastructure, platform hay SRE, hoặc chỉ muốn trao đổi về OpenShift?
-                Cứ nhắn cho mình.
-            </p>
+            <h2 class="section-title reveal" id="contact-title">{copy.title}</h2>
+            <p class="contact-lede">{copy.lede}</p>
             <dl class="spec contact-channels">
                 {channels.map(c => (
                     <div>
@@ -20,32 +54,32 @@ const channels = [
                         <dd><a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.value}</a></dd>
                     </div>
                 ))}
-                <div><dt>Ở</dt><dd>TP. Hồ Chí Minh, Việt Nam</dd></div>
-                <div><dt>Hình thức</dt><dd>Remote hoặc on-site</dd></div>
-                <div><dt>Phản hồi</dt><dd>Trong vòng 24 giờ</dd></div>
+                {copy.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
         </div>
 
-        <form class="contact-form" id="contact-form" data-to="tanthinhthi@gmail.com">
+        <form class="contact-form" id="contact-form" data-to={email}>
             <label class="field">
-                <span>Tên bạn</span>
+                <span>{copy.name}</span>
                 <input type="text" name="name" autocomplete="name" required>
             </label>
             <label class="field">
-                <span>Chủ đề</span>
+                <span>{copy.subject}</span>
                 <select name="subject">
-                    <option>Cơ hội việc làm</option>
-                    <option>Tư vấn</option>
-                    <option>Hợp tác</option>
-                    <option>Khác</option>
+                    {copy.subjects.map(s => <option>{s}</option>)}
                 </select>
             </label>
             <label class="field">
-                <span>Nội dung</span>
+                <span>{copy.message}</span>
                 <textarea name="message" rows="5" required></textarea>
             </label>
-            <button type="submit" class="btn btn-solid">Soạn email</button>
-            <p class="form-hint">Nút này mở ứng dụng email của bạn với nội dung đã điền sẵn.</p>
+            <button type="submit" class="btn btn-solid">{copy.submit}</button>
+            <p class="form-hint">{copy.hint}</p>
+            <p class="form-hint form-fallback">
+                {copy.fallback}{' '}
+                <button type="button" class="copy-email" data-email={email} data-done={copy.copied}>{copy.copyEmail}</button>
+                <span class="copy-status" role="status"></span>
+            </p>
         </form>
     </div>
 </section>

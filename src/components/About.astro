@@ -1,39 +1,62 @@
 ---
 import Icon from './Icon.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const copy = {
+    vi: {
+        title: 'Giới thiệu',
+        lede: 'Xin chào, mình là Thi Tan Thinh (3tee), System Administrator và Platform Engineer tại SACOMBANK. Mảng của mình là vận hành digital banking trên Red Hat OpenShift.',
+        body: 'Mình đã quản lý các cụm Kubernetes/OpenShift trên RHEL, dựng CI/CD, xây observability stack (Prometheus, Elasticsearch, APM) và chuyển các ứng dụng ngân hàng đời cũ sang nền tảng mới.',
+        edu: 'Mình tốt nghiệp ngành Computer Networking and Data Communications tại UIT (ĐH Công nghệ Thông tin). Câu mình hay tự nhắc:',
+        specLabel: 'Thông tin nhanh',
+        spec: [
+            ['Vai trò', 'System Administrator Specialist'],
+            ['Nơi làm', 'SACOMBANK, từ 02/2025'],
+            ['Nền tảng', 'Red Hat OpenShift trên RHEL'],
+            ['Chứng chỉ', '4 chứng chỉ Red Hat'],
+            ['Ở', 'TP. Hồ Chí Minh'],
+        ],
+        linux: 'Linux',
+    },
+    en: {
+        title: 'About',
+        lede: 'Hi, I’m Thi Tan Thinh (3tee), a System Administrator and Platform Engineer at SACOMBANK. My job is running digital banking on Red Hat OpenShift.',
+        body: 'I’ve managed Kubernetes/OpenShift clusters on RHEL, built CI/CD, put together an observability stack (Prometheus, Elasticsearch, APM) and moved legacy banking applications onto the new platform.',
+        edu: 'I studied Computer Networking and Data Communications at UIT (University of Information Technology, VNU-HCM). The line I keep coming back to:',
+        specLabel: 'At a glance',
+        spec: [
+            ['Role', 'System Administrator Specialist'],
+            ['At', 'SACOMBANK, since Feb 2025'],
+            ['Platform', 'Red Hat OpenShift on RHEL'],
+            ['Certified', '4 Red Hat certifications'],
+            ['Based in', 'Ho Chi Minh City'],
+        ],
+        linux: 'Linux',
+    },
+}[lang];
 
 const focus = [
     { icon: 'cube', title: 'Container platform', body: 'OpenShift, Kubernetes, Service Mesh' },
     { icon: 'queue', title: 'Enterprise middleware', body: 'IBM MQ, Redis Enterprise, JBoss' },
     { icon: 'pulse', title: 'Observability', body: 'ELK, APM, Grafana, OpenTelemetry' },
-    { icon: 'terminal', title: 'Linux', body: 'RHEL, CentOS, Ubuntu' },
+    { icon: 'terminal', title: copy.linux, body: 'RHEL, CentOS, Ubuntu' },
 ] as const;
 ---
 <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap about">
         <div class="about-copy">
-            <h2 class="section-title reveal" id="about-title">Giới thiệu</h2>
-            <p class="about-lede">
-                Xin chào, mình là Thi Tan Thinh (3tee), System Administrator và Platform Engineer
-                tại SACOMBANK. Mảng của mình là vận hành digital banking trên Red Hat OpenShift.
-            </p>
-            <p>
-                Mình đã quản lý các cụm Kubernetes/OpenShift trên RHEL, dựng CI/CD, xây observability stack
-                (Prometheus, Elasticsearch, APM) và chuyển các ứng dụng ngân hàng đời cũ sang nền tảng mới.
-            </p>
-            <p>
-                Mình tốt nghiệp ngành Computer Networking and Data Communications tại UIT
-                (ĐH Công nghệ Thông tin). Câu mình hay tự nhắc: <em>"Automate everything, monitor everything,
-                and keep production stable."</em>
-            </p>
+            <h2 class="section-title reveal" id="about-title">{copy.title}</h2>
+            <p class="about-lede">{copy.lede}</p>
+            <p>{copy.body}</p>
+            <p>{copy.edu} <em>"Automate everything, monitor everything, and keep production stable."</em></p>
         </div>
 
-        <aside class="about-spec" aria-label="Thông tin nhanh">
+        <aside class="about-spec" aria-label={copy.specLabel}>
             <dl class="spec">
-                <div><dt>Vai trò</dt><dd>System Administrator Specialist</dd></div>
-                <div><dt>Nơi làm</dt><dd>SACOMBANK, từ 02/2025</dd></div>
-                <div><dt>Nền tảng</dt><dd>Red Hat OpenShift trên RHEL</dd></div>
-                <div><dt>Chứng chỉ</dt><dd>4 chứng chỉ Red Hat</dd></div>
-                <div><dt>Ở</dt><dd>TP. Hồ Chí Minh</dd></div>
+                {copy.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
             <ul class="focus reveal">
                 {focus.map(f => (

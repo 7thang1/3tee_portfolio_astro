@@ -172,12 +172,43 @@ document.addEventListener('DOMContentLoaded', () => {
     function setMenu(open) {
         menu.classList.toggle('open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+        toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
     }
 
     toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
     navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // ========== Theme ==========
+    // The inline script in <head> already applied the saved or OS theme before paint.
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeColor = { dark: '#0f2a4a', light: '#f4f1e8' };
+
+    function applyTheme(theme, save) {
+        root.dataset.theme = theme;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', themeColor[theme]));
+        if (themeBtn) themeBtn.setAttribute('aria-label', theme === 'dark' ? themeBtn.dataset.labelLight : themeBtn.dataset.labelDark);
+        if (save) { try { localStorage.setItem('theme', theme); } catch (e) {} }
+    }
+    applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark', false);
+    if (themeBtn) themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
+    // Follow the OS while the visitor hasn't picked a theme themselves
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) {}
+        if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
+    });
+
+    // ========== Language switch keeps your place ==========
+    const langLink = document.querySelector('.lang-switch');
+    if (langLink) {
+        langLink.addEventListener('click', () => {
+            const here = document.querySelector('.nav-link.active');
+            if (here) langLink.hash = here.getAttribute('href');
+        });
+    }
 
     // ========== Contact form → prefilled email ==========
     const form = document.getElementById('contact-form');
@@ -188,6 +219,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const subject = `[Portfolio] ${data.get('subject')} — ${data.get('name')}`;
             const body = `${data.get('message')}\n\n— ${data.get('name')}`;
             window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    }
+
+    // Fallback for devices without a mail client: copy the address
+    const copyBtn = document.querySelector('.copy-email');
+    const copyStatus = document.querySelector('.copy-status');
+    if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', async () => {
+            const email = copyBtn.dataset.email;
+            try {
+                await navigator.clipboard.writeText(email);
+            } catch (e) {
+                // older browsers / insecure context: select a temporary field and copy
+                const tmp = Object.assign(document.createElement('textarea'), { value: email });
+                tmp.setAttribute('readonly', '');
+                tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+                document.body.appendChild(tmp); tmp.select();
+                document.execCommand('copy');
+                tmp.remove();
+            }
+            copyStatus.textContent = copyBtn.dataset.done;
+            clearTimeout(copyBtn._t);
+            copyBtn._t = setTimeout(() => { copyStatus.textContent = ''; }, 4000);
         });
     }
 });

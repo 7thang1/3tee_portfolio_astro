@@ -1,21 +1,28 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Icon from './Icon.astro';
+import { inLang, type Lang } from '../i18n';
 
-const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const entries = (await getCollection('projects', inLang(lang))).sort((a, b) => a.data.order - b.data.order);
 const projects = await Promise.all(entries.map(async e => ({ ...e.data, Content: (await render(e)).Content })));
 
-const statusLabel = { 'Operational': 'Đang chạy', 'In Progress': 'Đang làm', 'Completed': 'Đã xong' } as const;
+const copy = {
+    vi: { title: 'Dự án', flow: 'Luồng', status: { 'Operational': 'Đang chạy', 'In Progress': 'Đang làm', 'Completed': 'Đã xong' } },
+    en: { title: 'Projects', flow: 'Flow', status: { 'Operational': 'Operational', 'In Progress': 'In progress', 'Completed': 'Completed' } },
+}[lang];
 ---
 <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
-        <h2 class="section-title reveal" id="projects-title">Dự án</h2>
+        <h2 class="section-title reveal" id="projects-title">{copy.title}</h2>
         <div class="projects">
             {projects.map(p => (
                 <article class="project">
                     {p.flow && (
                         <figure class="drawing reveal">
-                            <ol class="flow" aria-label={`Luồng: ${p.flow.map(f => f.label).join(', ')}`}>
+                            <ol class="flow" aria-label={`${copy.flow}: ${p.flow.map(f => f.label).join(', ')}`}>
                                 {p.flow.map(step => (
                                     <li class="flow-step">
                                         <span class="flow-icon"><Icon name={step.icon} size={26} /></span>
@@ -27,7 +34,7 @@ const statusLabel = { 'Operational': 'Đang chạy', 'In Progress': 'Đang làm'
                         </figure>
                     )}
                     <div class="project-text">
-                        <p class={`project-status status-${p.status.replace(' ', '-').toLowerCase()}`}>{statusLabel[p.status]}</p>
+                        <p class={`project-status status-${p.status.replace(' ', '-').toLowerCase()}`}>{copy.status[p.status]}</p>
                         <h3 class="project-title">
                             {p.repo ? <a href={p.repo} target="_blank" rel="noopener">{p.title}</a> : p.title}
                         </h3>

@@ -11,4 +11,4 @@ flow:
 order: 2
 ---
 
-Một chỗ giám sát chung cho toàn bộ hạ tầng ảo hoá và container. Cảnh báo tự gửi qua Email, Slack và SMS, theo các ngưỡng đã được tinh chỉnh.
+One place to watch the whole virtualised and container estate. Alerts go out by email, Slack and SMS on thresholds that have been tuned over time.

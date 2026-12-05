@@ -1,25 +1,36 @@
 ---
-const links = [
-    ['about', 'Giới thiệu'],
-    ['skills', 'Kỹ năng'],
-    ['experience', 'Kinh nghiệm'],
-    ['projects', 'Dự án'],
-    ['certifications', 'Chứng chỉ'],
-    ['contact', 'Liên hệ'],
-];
+import Icon from './Icon.astro';
+import { ui, homePath, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].nav;
+const other: Lang = lang === 'vi' ? 'en' : 'vi';
+
+const links = ['about', 'skills', 'experience', 'projects', 'certifications', 'contact'] as const;
 ---
-<nav class="navbar" id="navbar" aria-label="Điều hướng chính">
+<nav class="navbar" id="navbar" aria-label={t.label}>
     <div class="nav-inner">
-        <a href="#hero" class="nav-logo" aria-label="3tee, về đầu trang">
+        <a href="#hero" class="nav-logo" aria-label={t.home}>
             <span class="nav-led" aria-hidden="true"></span>3tee
         </a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links">
+        <button class="nav-toggle" id="nav-toggle" aria-label={t.open} aria-expanded="false" aria-controls="nav-links"
+            data-label-open={t.open} data-label-close={t.close}>
             <span></span><span></span>
         </button>
         <div class="nav-links" id="nav-links">
-            {links.map(([id, label]) => (
-                <a href={`#${id}`} class="nav-link" data-section={id}>{label}</a>
+            {links.map(id => (
+                <a href={`#${id}`} class="nav-link" data-section={id}>{t[id]}</a>
             ))}
+        </div>
+        <div class="nav-tools">
+            <a class="nav-tool lang-switch" href={homePath[other]} hreflang={other} lang={other}
+                aria-label={`${other.toUpperCase()}, ${t.switchLang}`}>{other.toUpperCase()}</a>
+            <button class="nav-tool theme-toggle" id="theme-toggle" type="button"
+                aria-label={t.toLight} data-label-light={t.toLight} data-label-dark={t.toDark}>
+                <Icon name="sun" size={20} class="icon-sun" />
+                <Icon name="moon" size={20} class="icon-moon" />
+            </button>
         </div>
     </div>
 </nav>

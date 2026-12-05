@@ -1,38 +1,69 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { ui, homePath, langs, type Lang } from '../i18n';
 import '../styles/blueprint.css';
 
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
 const fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap';
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const ogImage = abs(`/og-${lang}.jpg`);
 ---
 
 <!DOCTYPE html>
-<html lang="vi">
+<html lang={lang}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thi Tan Thinh (3tee) — System Admin & Platform Engineer Portfolio</title>
-    <meta name="description" content="Portfolio của Thi Tan Thinh (3tee), System Administrator tại SACOMBANK. Vận hành digital banking trên OpenShift, Kubernetes và RHEL, cùng mảng observability.">
-    <meta name="theme-color" content="#0f2a4a">
+    <title>{t.title}</title>
+    <meta name="description" content={t.description}>
+    <meta name="theme-color" content="#0f2a4a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+    {Astro.site && <link rel="canonical" href={abs(homePath[lang])}>}
+    {langs.map(l => <link rel="alternate" hreflang={l} href={abs(homePath[l])}>)}
+    <link rel="alternate" hreflang="x-default" href={abs(homePath.vi)}>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={t.title}>
+    <meta property="og:description" content={t.description}>
+    <meta property="og:image" content={ogImage}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'}>
+    {Astro.site && <meta property="og:url" content={abs(homePath[lang])}>}
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href={fonts}>
     <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href={fonts}></noscript>
     <script is:inline>
-        document.documentElement.classList.add('js');
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+            // Theme: the visitor's last choice, otherwise the OS setting (dark when it has none)
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var theme = saved === 'light' || saved === 'dark' ? saved
+                : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            root.dataset.theme = theme;
+        })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
     <div class="crosshair" aria-hidden="true"><span class="ch-x"></span><span class="ch-y"></span><span class="ch-label"></span></div>
-    <a class="skip-link" href="#about">Bỏ qua phần mở đầu</a>
-    <Navbar />
+    <a class="skip-link" href="#about">{t.skip}</a>
+    <Navbar lang={lang} />
     <main>
         <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <script is:inline defer src="/script.js"></script>
 </body>
 </html>

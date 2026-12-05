@@ -39,7 +39,10 @@
 | Type | Fraunces for everything a person reads, IBM Plex Mono where a machine is talking. |
 | Drawings | Skills are a bill of materials, experience sits on a datum line, and each project is a pipeline drawing built from `flow:` in its frontmatter. Packets run between the stages. |
 | Icons | One small hand-drawn SVG set in `Icon.astro`. There is no icon library or CDN. |
-| Contact | The form opens your mail app with the message already filled in. |
+| Light & dark | Dark is the cyanotype; light is a whiteprint, Prussian ink on cream drafting paper. It follows the OS until you pick one with the toggle, and remembers your choice. |
+| Two languages | Vietnamese at `/`, English at `/en/`. The switch keeps the section you were reading. |
+| Contact | The form opens your mail app with the message already filled in, and there is a copy-the-address button for devices without one. |
+| Link previews | Open Graph images per language (`public/og-vi.jpg`, `public/og-en.jpg`). |
 | Accessibility | The page works without JavaScript, keyboard focus is visible, `prefers-reduced-motion` turns the animation off, and there is no horizontal scroll down to 390px. |
 
 <br>
@@ -52,14 +55,17 @@ src/
 │   ├── Fleet.astro      blueprint drawing of the fleet (hero)
 │   └── Icon.astro       hand-drawn line icons
 ├── content/
-│   ├── experience/      one .md per role
-│   ├── projects/        one .md per project (metrics, stack, optional flow / repo)
-│   └── certifications/
-├── layouts/Layout.astro
-├── pages/index.astro
+│   ├── experience/      vi/ and en/, one .md per role
+│   ├── projects/        vi/ and en/, one .md per project (metrics, stack, optional flow / repo)
+│   └── certifications/  shared by both languages
+├── layouts/Layout.astro   <head>, theme bootstrap, Open Graph, hreflang
+├── pages/
+│   ├── index.astro      Vietnamese
+│   └── en/index.astro   English
+├── i18n.ts              shared UI strings for both languages
 └── styles/
     └── blueprint.css    the whole design system
-public/script.js         fleet animation, scroll reveals, crosshair, navigation, contact form
+public/script.js         fleet animation, scroll reveals, crosshair, navigation, theme, contact form
 ```
 
 <br>
@@ -78,9 +84,13 @@ npm run dev      # http://localhost:4321
 npm run build    # static output in ./dist
 ```
 
+On Vercel the production domain is picked up automatically for absolute Open Graph and hreflang URLs. Elsewhere, set `SITE_URL=https://your.domain` before building.
+
 <br>
 
 ## ✦ &nbsp;*Add a project*
+
+Add the same file twice, in `src/content/projects/vi/` and `src/content/projects/en/`, with the text, metrics labels and flow notes in that language. Experience works the same way.
 
 ```markdown
 ---

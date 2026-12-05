@@ -1,34 +1,33 @@
 ---
 import Fleet from './Fleet.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].hero;
 ---
 <header class="hero" id="hero">
     <div class="hero-grid">
         <div class="hero-copy">
             <p class="hero-role">System Administrator &amp; Platform Engineer</p>
             <h1 class="hero-name">Thi Tan Thinh</h1>
-            <p class="hero-lede">
-                Mình giữ cho nền tảng ngân hàng số của SACOMBANK chạy êm trên Red&nbsp;Hat OpenShift,
-                với khoảng 50 node bare-metal và 200 máy ảo.
-            </p>
+            <p class="hero-lede">{t.lede}</p>
             <div class="hero-actions">
-                <a href="#contact" class="btn btn-solid">Liên hệ với mình</a>
-                <a href="#projects" class="btn btn-line">Xem dự án</a>
+                <a href="#contact" class="btn btn-solid">{t.contact}</a>
+                <a href="#projects" class="btn btn-line">{t.projects}</a>
             </div>
         </div>
 
         <div class="hero-drawing">
-            <Fleet />
+            <Fleet lang={lang} />
             <div class="fleet-status" aria-live="polite">
                 <div class="status-row"><span>OpenShift nodes</span><span><b id="count-node">50</b>/50 Ready</span></div>
-                <div class="status-row"><span>Máy ảo</span><span><b id="count-vm">200</b>/200 running</span></div>
+                <div class="status-row"><span>{t.vms}</span><span><b id="count-vm">200</b>/200 running</span></div>
             </div>
         </div>
     </div>
 
     <dl class="title-block reveal">
-        <div><dt>Uptime SLA</dt><dd>99,99%</dd></div>
-        <div><dt>Kinh nghiệm</dt><dd>3+ năm</dd></div>
-        <div><dt>Chứng chỉ Red Hat</dt><dd>4</dd></div>
-        <div><dt>Ngân hàng đã làm</dt><dd>SACOMBANK, ACB</dd></div>
+        {t.stats.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
 </header>

@@ -1,7 +1,7 @@
 ---
 role: "Unix Specialist"
 company: "SACOMBANK"
-period: "Jul 2024 — Jan 2025"
+period: "07/2024 — 01/2025"
 order: 2
 ---
 

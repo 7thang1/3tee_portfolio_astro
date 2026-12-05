@@ -1,24 +1,29 @@
 ---
 import Icon from './Icon.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const vi = lang === 'vi';
 
 // Bill of materials: what the platform is actually built from.
 const parts = [
-    { icon: 'terminal', group: 'Hệ điều hành', items: ['RHEL', 'Ubuntu', 'CentOS'] },
+    { icon: 'terminal', group: vi ? 'Hệ điều hành' : 'Operating systems', items: ['RHEL', 'Ubuntu', 'CentOS'] },
     { icon: 'cube', group: 'Container & orchestration', items: ['OpenShift', 'Kubernetes', 'Docker', 'Helm', 'OpenShift Service Mesh 3 (Istio)'] },
     { icon: 'queue', group: 'Enterprise middleware', items: ['IBM MQ', 'Redis Enterprise', 'JBoss'] },
     { icon: 'pulse', group: 'Monitoring & observability', items: ['Prometheus', 'Grafana', 'ELK Stack', 'APM', 'OpenTelemetry'] },
-    { icon: 'gear', group: 'IaC & tự động hoá', items: ['Ansible', 'Terraform'] },
+    { icon: 'gear', group: vi ? 'IaC & tự động hoá' : 'IaC & automation', items: ['Ansible', 'Terraform'] },
     { icon: 'loop', group: 'CI/CD', items: ['GitLab CI', 'GitHub Actions', 'ArgoCD', 'Jenkins'] },
-    { icon: 'globe', group: 'Mạng & bảo mật', items: ['Nginx', 'HAProxy', 'iptables', 'nftables'] },
+    { icon: 'globe', group: vi ? 'Mạng & bảo mật' : 'Networking & security', items: ['Nginx', 'HAProxy', 'iptables', 'nftables'] },
     { icon: 'code', group: 'Scripting', items: ['Bash', 'Python', 'Go'] },
 ] as const;
 ---
 <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
-        <h2 class="section-title reveal" id="skills-title">Kỹ năng</h2>
+        <h2 class="section-title reveal" id="skills-title">{vi ? 'Kỹ năng' : 'Skills'}</h2>
         <table class="bom reveal">
             <thead>
-                <tr><th scope="col">Hạng mục</th><th scope="col">Thành phần</th></tr>
+                <tr><th scope="col">{vi ? 'Hạng mục' : 'Area'}</th><th scope="col">{vi ? 'Thành phần' : 'Tools'}</th></tr>
             </thead>
             <tbody>
                 {parts.map(p => (

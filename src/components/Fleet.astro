@@ -2,6 +2,11 @@
 // Blueprint drawing of the fleet: one mark per machine.
 // ~50 OpenShift bare-metal nodes ring the control plane, ~200 VMs around them.
 // Hosts are emitted from the centre outwards so script.js can "boot" them as a ripple.
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const copy = ui[Astro.props.lang].fleet;
+
 function mulberry32(seed: number) {
     return () => {
         seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
@@ -33,7 +38,7 @@ const spokes = hosts.filter(h => h.kind === 'node').filter((_, i) => i % 5 === 0
 ---
 <figure class="fleet" id="fleet">
     <svg viewBox="0 0 520 540" role="img" aria-labelledby="fleet-title">
-        <title id="fleet-title">Bản vẽ đội máy: khoảng 50 node OpenShift bare-metal quanh control plane và khoảng 200 máy ảo bên ngoài</title>
+        <title id="fleet-title">{copy.title}</title>
 
         <g class="fleet-construction" fill="none">
             <circle class="ring ring-a" cx={C} cy={C} r="100" stroke-dasharray="40 6 2 6" />
@@ -69,9 +74,9 @@ const spokes = hosts.filter(h => h.kind === 'node').filter((_, i) => i % 5 === 0
             <path d={`M${C + 16} ${C - 16} L${C + 170} ${C - 196} H${C + 214}`} />
             <text x={C + 108} y={C - 204}>control plane</text>
             <path d={`M${C - 70} ${C + 72} L${C - 196} ${C + 222} H${C - 254}`} />
-            <text x={C - 254} y={C + 242}>~50 node bare-metal</text>
+            <text x={C - 254} y={C + 242}>{copy.nodes}</text>
             <path d={`M${C + 196} ${C + 118} L${C + 232} ${C + 222} H${C + 262}`} />
-            <text x={C + 160} y={C + 242}>~200 máy ảo</text>
+            <text x={C + 262} y={C + 242} text-anchor="end">{copy.vms}</text>
         </g>
     </svg>
 </figure>

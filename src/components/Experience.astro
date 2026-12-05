@@ -1,19 +1,23 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { inLang, type Lang } from '../i18n';
 
-const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const entries = (await getCollection('experience', inLang(lang))).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(entries.map(async e => ({ ...e.data, Content: (await render(e)).Content })));
 ---
 <section class="section" id="experience" aria-labelledby="experience-title">
     <div class="wrap">
-        <h2 class="section-title reveal" id="experience-title">Kinh nghiệm</h2>
+        <h2 class="section-title reveal" id="experience-title">{lang === 'vi' ? 'Kinh nghiệm' : 'Experience'}</h2>
         <ol class="timeline" id="timeline">
             {rendered.map((job, i) => (
                 <li class={`job ${i === 0 ? 'is-current' : ''}`}>
                     <p class="job-period">{job.period}</p>
                     <div class="job-body">
                         <h3 class="job-role">{job.role}</h3>
-                        <p class="job-company">{job.company}{i === 0 && <span class="job-now">hiện tại</span>}</p>
+                        <p class="job-company">{job.company}{i === 0 && <span class="job-now">{lang === 'vi' ? 'hiện tại' : 'current'}</span>}</p>
                         <div class="job-notes"><job.Content /></div>
                     </div>
                 </li>
