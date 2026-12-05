@@ -11,4 +11,4 @@ flow:
 order: 3
 ---
 
-Kiến trúc lại luồng thu thập log từ hàng trăm microservices. Đảm bảo tính toàn vẹn dữ liệu, dễ dàng truy vấn sự cố và phân tích bảo mật.
+Thiết kế lại luồng thu thập log từ hàng trăm microservices: Filebeat gửi log đi, Logstash parse, Elasticsearch lưu, Kibana để tra cứu. Mục tiêu là log về đủ, không rơi rớt, và tra được nhanh khi xử lý sự cố hay phân tích bảo mật.

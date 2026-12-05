@@ -5,7 +5,7 @@ period: "Feb 2025 — Present"
 order: 1
 ---
 
-- Vận hành và quản trị hệ thống **Red Hat OpenShift Container Platform** (OCP) cho các dịch vụ Core Banking.
+- Quản trị **Red Hat OpenShift Container Platform** (OCP) chạy các dịch vụ Core Banking.
 - Vận hành **OpenShift Service Mesh 3** (Istio) cho traffic management, mTLS và observability giữa các microservices.
-- Quản lý hạ tầng Linux (RHEL) và tối ưu hóa hệ thống cho High Availability (HA).
-- Phối hợp với team DevOps để triển khai CI/CD pipeline tự động.
+- Quản lý hạ tầng Linux (RHEL), tinh chỉnh hệ thống để đạt High Availability (HA).
+- Cùng team DevOps dựng CI/CD pipeline.

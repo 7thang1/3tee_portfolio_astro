@@ -1,9 +1,9 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Thi Tan Thinh — System Administrator & Platform Engineer" width="100%">
+  <img src=".github/assets/banner.svg" alt="Thi Tan Thinh, System Administrator and Platform Engineer" width="100%">
 </p>
 
 <p align="center">
-  <i>Personal portfolio of a sysadmin who keeps banking platforms boring — in the good way.</i>
+  <i>Personal portfolio of a sysadmin who keeps banking platforms boring, in the good way.</i>
 </p>
 
 <p align="center">
@@ -33,13 +33,14 @@
 
 | | |
 |---|---|
-| **Cyanotype blueprint** | Prussian-blue drafting sheet with a 24/120px grid, paper tooth and a sheet border. Amber is used for one thing only: something that is up and Ready. |
-| **The fleet** | The hero is a drawing of the real infrastructure, one mark per machine: ~50 OpenShift bare-metal nodes around the control plane, ~200 VMs outside. On load the hosts come up from the centre outwards while the counters climb. It is the only ambient motion on the page. |
-| **Type** | Fraunces for everything a person reads, IBM Plex Mono only where a machine is talking. |
-| **Drawings, not cards** | Skills are a bill of materials, experience is a datum line, each project is a pipeline drawing with crop marks, driven by `flow:` in its frontmatter. |
-| **Hand-drawn icons** | One small SVG icon set (`Icon.astro`), no icon library, no CDN. |
-| **Plain contact** | The form opens your mail app with the message prefilled, nothing is sent behind your back. |
-| **Quality floor** | Works without JavaScript, keyboard focus visible, `prefers-reduced-motion` respected, no horizontal scroll down to 390px. |
+| Cyanotype blueprint | A Prussian-blue drafting sheet with a 24/120px grid, paper texture and a sheet border. Amber marks things that are up and Ready, and nothing else. |
+| The fleet | The hero draws the real infrastructure with one mark per machine: about 50 OpenShift bare-metal nodes around the control plane and about 200 VMs outside them. On load the hosts come up from the centre outwards while the counters climb. Afterwards the cluster keeps moving: rings turn, packets travel out to the nodes, a host now and then restarts and the counter dips, and hosts near the pointer lift up. |
+| Pen-plotter reveals | As you scroll, icons are drawn stroke by stroke, section titles wipe in over a baseline, the skills table is ruled row by row, and the experience timeline grows with the scroll position. |
+| Type | Fraunces for everything a person reads, IBM Plex Mono where a machine is talking. |
+| Drawings | Skills are a bill of materials, experience sits on a datum line, and each project is a pipeline drawing built from `flow:` in its frontmatter. Packets run between the stages. |
+| Icons | One small hand-drawn SVG set in `Icon.astro`. There is no icon library or CDN. |
+| Contact | The form opens your mail app with the message already filled in. |
+| Accessibility | The page works without JavaScript, keyboard focus is visible, `prefers-reduced-motion` turns the animation off, and there is no horizontal scroll down to 390px. |
 
 <br>
 
@@ -58,7 +59,7 @@ src/
 ├── pages/index.astro
 └── styles/
     └── blueprint.css    the whole design system
-public/script.js         fleet boot sequence, navigation, contact form
+public/script.js         fleet animation, scroll reveals, crosshair, navigation, contact form
 ```
 
 <br>
