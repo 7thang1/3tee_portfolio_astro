@@ -1,4 +1,6 @@
 ---
+import InfraArt from './InfraArt.astro';
+import Icon from './Icon.astro';
 ---
 <section class="section" id="about">
     <div class="container">
@@ -9,33 +11,33 @@
         </div>
         <div class="about-grid">
             <div class="about-text">
-                <p class="about-intro">Xin chào! Mình là <strong>Thi Tan Thinh</strong> (aka <strong>3tee</strong>) — một <strong>System Administrator</strong> và <strong>Platform Engineer</strong> đang làm việc tại Sacombank, chuyên vận hành digital banking trên Red Hat OpenShift.</p>
+                <p class="about-intro">Xin chào! Mình là <strong>Thi Tan Thinh</strong> (aka <strong>3tee</strong>) — một <strong>System Administrator</strong> và <strong>Platform Engineer</strong> đang làm việc tại SACOMBANK, chuyên vận hành digital banking trên Red Hat OpenShift.</p>
                 <p>Mình có kinh nghiệm quản lý Kubernetes/OpenShift clusters trên RHEL, triển khai CI/CD, xây dựng observability stack (Prometheus, Elasticsearch, APM), và migrate legacy banking applications sang nền tảng hiện đại.</p>
                 <p>Tốt nghiệp ngành <strong>Computer Networking and Data Communications</strong> tại <strong>UIT (ĐH Công nghệ Thông tin)</strong>. Triết lý làm việc: <em>"Automate everything, monitor everything, and keep production stable."</em></p>
                 <div class="about-highlights">
                     <div class="highlight-item">
-                        <span class="highlight-icon">🔧</span>
+                        <span class="highlight-icon art-tile"><Icon name="cube" size={18} /></span>
                         <div>
                             <strong>Container Platform</strong>
-                            <span>OpenShift, Kubernetes, Docker</span>
+                            <span>OpenShift, Kubernetes, Service Mesh</span>
                         </div>
                     </div>
                     <div class="highlight-item">
-                        <span class="highlight-icon">☁️</span>
+                        <span class="highlight-icon art-tile"><Icon name="queue" size={18} /></span>
                         <div>
                             <strong>Enterprise Middleware</strong>
                             <span>IBM MQ, Redis Enterprise, JBoss</span>
                         </div>
                     </div>
                     <div class="highlight-item">
-                        <span class="highlight-icon">📊</span>
+                        <span class="highlight-icon art-tile"><Icon name="pulse" size={18} /></span>
                         <div>
                             <strong>Observability</strong>
-                            <span>Prometheus, Elasticsearch, APM</span>
+                            <span>ELK, APM, Grafana, OpenTelemetry</span>
                         </div>
                     </div>
                     <div class="highlight-item">
-                        <span class="highlight-icon">🐧</span>
+                        <span class="highlight-icon art-tile"><Icon name="terminal" size={18} /></span>
                         <div>
                             <strong>Linux & OS</strong>
                             <span>RHEL, CentOS, Ubuntu</span>
@@ -59,7 +61,7 @@
 
 <span class="t-variable">NAME</span>=<span class="t-string">"Thi Tan Thinh"</span>
 <span class="t-variable">ALIAS</span>=<span class="t-string">"3tee / just3tee"</span>
-<span class="t-variable">ROLE</span>=<span class="t-string">"System Admin @ Sacombank"</span>
+<span class="t-variable">ROLE</span>=<span class="t-string">"System Admin @ SACOMBANK"</span>
 <span class="t-variable">LOCATION</span>=<span class="t-string">"Ho Chi Minh City, Vietnam"</span>
 
 <span class="t-comment"># Core competencies</span>
@@ -75,6 +77,7 @@
 <span class="t-command">echo</span> <span class="t-string">"Status: <span class="t-green">OPERATIONAL</span>"</span></code></pre>
                     </div>
                 </div>
+                <InfraArt />
             </div>
         </div>
     </div>

@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cmd: 'cat /etc/profile/just3tee', output: [
                 '<span style="color:#00e676">╔══════════════════════════════════════╗</span>',
                 '<span style="color:#00e676">║</span>  <span style="color:#00e5ff;font-weight:bold">Thi Tan Thinh (3tee)</span>              <span style="color:#00e676">║</span>',
-                '<span style="color:#00e676">║</span>  System Admin @ Sacombank           <span style="color:#00e676">║</span>',
+                '<span style="color:#00e676">║</span>  System Admin @ SACOMBANK           <span style="color:#00e676">║</span>',
                 '<span style="color:#00e676">║</span>  Ho Chi Minh City, Vietnam          <span style="color:#00e676">║</span>',
                 '<span style="color:#00e676">╚══════════════════════════════════════╝</span>',
                 '',
@@ -282,24 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
-
-
-    // ========== Skill Bar Animation ==========
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const fills = entry.target.querySelectorAll('.skill-bar-fill');
-                fills.forEach(fill => {
-                    const width = fill.getAttribute('data-width');
-                    setTimeout(() => {
-                        fill.style.width = width + '%';
-                    }, 300);
-                });
-            }
-        });
-    }, { threshold: 0.3 });
-
-    document.querySelectorAll('.skill-category').forEach(el => skillObserver.observe(el));
 
 
     // ========== Stats Counter trigger ==========

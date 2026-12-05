@@ -287,3 +287,220 @@ body {
         animation: none;
     }
 }
+
+/* =============================================
+   Illustrations: icon tiles, project pipelines,
+   infrastructure constellation
+   ============================================= */
+
+.art-tile {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: #e4e8f1;
+    background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(135deg, rgba(0, 229, 255, 0.7), rgba(179, 136, 255, 0.5), rgba(255, 122, 182, 0.7)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 0 24px -8px rgba(179, 136, 255, 0.6);
+}
+
+.skill-icon.art-tile {
+    font-size: 0;
+}
+
+.skill-category:hover .art-tile svg {
+    animation: iconWiggle 0.6s ease;
+}
+
+@keyframes iconWiggle {
+    30% { transform: rotate(-8deg) scale(1.08); }
+    60% { transform: rotate(5deg); }
+}
+
+/* Certification medal */
+.cert-icon svg {
+    color: #ffd740;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 64, 0.35));
+}
+
+/* --- Project pipeline diagram --- */
+.project-flow {
+    display: flex;
+    align-items: flex-start;
+    margin: 4px 0 22px;
+    padding: 18px 10px 14px;
+    border-radius: var(--radius-md);
+    background:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0) 0 0 / 14px 14px,
+        rgba(10, 14, 23, 0.55);
+    border: 1px dashed rgba(179, 136, 255, 0.25);
+}
+
+.flow-step {
+    flex: 0 0 auto;
+    width: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.flow-icon.art-tile {
+    width: 40px;
+    height: 40px;
+}
+
+.flow-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.flow-note {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.82rem;
+    line-height: 1;
+    color: var(--accent-pink);
+}
+
+.flow-link {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 8px;
+    height: 2px;
+    margin-top: 19px;
+    background: repeating-linear-gradient(90deg, rgba(179, 136, 255, 0.5) 0 4px, transparent 4px 8px);
+}
+
+.flow-link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+    animation: packet 1.8s linear infinite;
+    animation-delay: var(--d, 0s);
+}
+
+@keyframes packet {
+    0%   { left: 0; opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { left: calc(100% - 6px); opacity: 0; }
+}
+
+/* --- Infrastructure constellation --- */
+.about-terminal .mini-terminal {
+    position: relative;
+    top: auto;
+}
+
+.infra-art {
+    margin-top: 28px;
+    padding: 18px 18px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: rgba(12, 16, 24, 0.6);
+}
+
+.infra-art svg {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.ia-orbits {
+    transform-origin: 200px 200px;
+    animation: orbitSpin 120s linear infinite;
+}
+
+.ia-ocp {
+    transform-origin: 200px 200px;
+    animation: orbitSpin 90s linear infinite reverse;
+}
+
+.ia-vms {
+    transform-origin: 200px 200px;
+    animation: orbitSpin 160s linear infinite;
+}
+
+.ia-ocp circle,
+.ia-vms circle {
+    animation: twinkle 4s ease-in-out infinite;
+    animation-delay: var(--d);
+}
+
+.ia-ocp circle {
+    filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.8));
+}
+
+@keyframes orbitSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+    50% { opacity: 0.15; }
+}
+
+.infra-art figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+}
+
+.infra-art figcaption em {
+    flex-basis: 100%;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-tertiary);
+}
+
+.ia-key {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    vertical-align: 1px;
+}
+
+.ia-key-ocp { background: #00e5ff; box-shadow: 0 0 6px #00e5ff; }
+.ia-key-vm  { background: #ff7ab6; }
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-link::after,
+    .ia-orbits,
+    .ia-ocp,
+    .ia-vms,
+    .ia-ocp circle,
+    .ia-vms circle {
+        animation: none;
+    }
+}
+
+.highlight-icon.art-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0;
+}

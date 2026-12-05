@@ -29,6 +29,12 @@ const projectsCollection = defineCollection({
     status: z.enum(['Operational', 'In Progress', 'Completed']),
     metrics: z.array(z.string()),
     techStack: z.array(z.string()),
+    repo: z.string().url().optional(),
+    flow: z.array(z.object({
+      label: z.string(),
+      icon: z.enum(['server', 'ship', 'filter', 'db', 'chart', 'gear', 'cluster', 'sync', 'signal']),
+      note: z.string().optional(),
+    })).optional(),
     order: z.number(),
   }),
 });
