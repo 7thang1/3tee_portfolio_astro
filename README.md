@@ -30,6 +30,7 @@
 | | |
 |---|---|
 | **Type** | Inter and JetBrains Mono for most of the page, Instrument Serif italics for section titles and the name. |
+| **Ambient layer** | Slow aurora, film grain and faint particles behind the page, all switched off under `prefers-reduced-motion`. |
 | **Cluster heatmap** | A terminal panel in *About* with one cell per machine: ~50 OpenShift bare-metal nodes and ~200 VMs, shaded by load. Load drifts and the odd host does a rolling restart while the counters dip. The counts are real; the load is illustrative and says so. |
 | **Light & dark** | Dark by default, with a steel-grey light theme beside it. The site follows the OS until you pick one, then remembers your choice. Terminals stay dark in both. |
 | **Two languages** | Vietnamese at `/`, English at `/en/`. The switch keeps the section you were reading. |

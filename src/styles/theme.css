@@ -58,6 +58,13 @@
     --medal: #855600;
 }
 
+:root[data-theme="light"] .aurora-blob { mix-blend-mode: multiply; opacity: 0.2; }
+:root[data-theme="light"] .aurora-1 { background: #8fbfd1; }
+:root[data-theme="light"] .aurora-2 { background: #b9aedb; }
+:root[data-theme="light"] .aurora-3 { background: #d9b4c4; opacity: 0.14; }
+:root[data-theme="light"] .grain { opacity: 0.04; }
+:root[data-theme="light"] #particles-canvas { opacity: 0.5; }
+
 :root[data-theme="light"] .art-tile {
     color: var(--accent-cyan);
     background: #dbe5ec;
@@ -358,19 +365,31 @@ html:not(.js) .form-fallback { display: none; }
 .highlight-item,
 .highlight-item:hover { padding: 0; background: none; border: 0; transform: none; }
 
-/* Skills: groups on the page, no card around each */
-.skills-grid { gap: 44px 36px; }
+/* Skills: cards sized by their content, packed like a masonry wall */
+.skills-grid {
+    display: block;
+    columns: 4 230px;
+    column-gap: 18px;
+}
 .skill-category,
 .skill-category:hover {
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 20px 20px 18px;
+    background: rgba(22, 29, 47, 0.55);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
     box-shadow: none;
     transform: none;
-    overflow: visible;
+    break-inside: avoid;
+    backdrop-filter: blur(6px);
 }
+.skill-category:hover { border-color: var(--border-glow); }
 .skill-category::before { display: none; }
+.skill-category-header { gap: 10px; margin-bottom: 14px; }
+.skill-category .skill-icon { flex-shrink: 0; color: var(--accent-cyan); }
+:root[data-theme="light"] .skill-category { background: rgba(245, 246, 248, 0.7); }
 
 /* Experience: the line and dots carry the structure */
 .timeline::before { background: var(--border-color); width: 1px; left: 16px; }

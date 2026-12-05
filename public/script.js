@@ -7,6 +7,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
     const motion = root.classList.contains('motion');
 
+    // ========== Particle background ==========
+    const canvas = document.getElementById('particles-canvas');
+    if (canvas && motion) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            const small = innerWidth < 768;
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / (small ? 20000 : 12000)), small ? 60 : 120);
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                alpha: Math.random() * 0.4 + 0.1,
+                rgb: ['0, 229, 255', '179, 136, 255', '255, 122, 182'][Math.floor(Math.random() * 3)],
+            }));
+        }
+        resize();
+        addEventListener('resize', resize);
+
+        function frame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha})`;
+                ctx.fill();
+            }
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < 14400) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${0.06 * (1 - Math.sqrt(d2) / 120)})`;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+
     // ========== Theme ==========
     // The inline script in <head> already applied the saved or OS theme before paint.
     const themeBtn = document.getElementById('theme-toggle');

@@ -59,6 +59,15 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
 <body>
     <a class="skip-link" href="#main">{t.skip}</a>
 
+    <!-- Ambient art layers -->
+    <div class="aurora" aria-hidden="true">
+        <span class="aurora-blob aurora-1"></span>
+        <span class="aurora-blob aurora-2"></span>
+        <span class="aurora-blob aurora-3"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
     <Navbar lang={lang} />
     <main id="main">
         <slot />
