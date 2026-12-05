@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========== Theme ==========
     // The inline script in <head> already applied the saved or OS theme before paint.
     const themeBtn = document.getElementById('theme-toggle');
-    const themeColor = { dark: '#0a0e17', light: '#f5f7fb' };
+    const themeColor = { dark: '#0a0e17', light: '#f1ebdf' };
 
     function applyTheme(theme, save) {
         root.dataset.theme = theme;

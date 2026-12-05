@@ -22,7 +22,7 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description}>
     <meta name="theme-color" content="#0a0e17" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#f1ebdf" media="(prefers-color-scheme: light)">
     {Astro.site && <link rel="canonical" href={abs(homePath[lang])}>}
     {langs.map(l => <link rel="alternate" hreflang={l} href={abs(homePath[l])}>)}
     <link rel="alternate" hreflang="x-default" href={abs(homePath.vi)}>

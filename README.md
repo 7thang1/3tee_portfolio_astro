@@ -36,7 +36,7 @@
 | **Editorial type** | Inter + JetBrains Mono for the engineering voice, *Instrument Serif* italics for the human one. |
 | **Ambient layer** | Drifting aurora, film grain, tinted particles — all calm, all switched off under `prefers-reduced-motion`. |
 | **Cluster heatmap** | A terminal panel in *About* with one cell per machine: ~50 OpenShift bare-metal nodes and ~200 VMs, shaded by load. Load drifts and the odd host does a rolling restart while the counters dip. The counts are real; the load is illustrative and says so. |
-| **Light & dark** | Dark by default, a daylight theme alongside it. Follows the OS until you pick one, then remembers. Terminals stay dark in both. |
+| **Light & dark** | Dark by default, with a warm "milk" light theme (oat-milk paper, warm ink, teal / plum / rust accents) alongside it. Follows the OS until you pick one, then remembers. Terminals stay dark in both. |
 | **Two languages** | Vietnamese at `/`, English at `/en/`. The switch keeps the section you were reading. |
 | **Pipeline diagrams** | Each project can declare a `flow:` in its frontmatter and gets an animated diagram — packets literally travel Filebeat → Logstash → Elastic → Kibana. |
 | **Hand-drawn icons** | One small SVG icon set (`Icon.astro`), no icon library, no CDN. |

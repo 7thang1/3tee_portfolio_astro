@@ -14,59 +14,80 @@
     --medal: #ffd740;
 }
 
-/* === Light theme: same layout, daylight surfaces, deeper accents for contrast === */
+/* === Light theme: "milk" — oat-milk paper, warm ink, retro accents ===
+   All text pairs below are WCAG AA (4.5:1+) on cards, page and chips. */
 :root[data-theme="light"] {
     color-scheme: light;
 
-    --bg-primary: #f5f7fb;
-    --bg-secondary: #eef1f7;
-    --bg-tertiary: #eef1f7;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f8fafc;
-    --bg-glass: rgba(255, 255, 255, 0.78);
+    --bg-primary: #f1ebdf;      /* oat milk */
+    --bg-secondary: #ebe3d4;
+    --bg-tertiary: #ebe3d4;     /* chips, metric boxes */
+    --bg-card: #faf6ee;         /* cream card */
+    --bg-card-hover: #fdfaf3;
+    --bg-glass: rgba(250, 246, 238, 0.82);
 
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-tertiary: #5b6577;
-    --text-muted: #8a94a6;
+    --text-primary: #211c16;    /* warm ink */
+    --text-secondary: #594d3f;
+    --text-tertiary: #6b5e4e;
+    --text-muted: #998c7a;
 
-    --accent-cyan: #0e7490;
-    --accent-cyan-dim: rgba(14, 116, 144, 0.1);
-    --accent-green: #047857;
-    --accent-green-dim: rgba(4, 120, 87, 0.1);
-    --accent-purple: #6d28d9;
-    --accent-purple-dim: rgba(109, 40, 217, 0.1);
-    --accent-yellow: #a16207;
-    --accent-yellow-dim: rgba(161, 98, 7, 0.12);
-    --accent-blue: #1d4ed8;
-    --accent-pink: #be185d;
+    --accent-cyan: #0b6468;     /* deep teal */
+    --accent-cyan-dim: rgba(11, 100, 104, 0.1);
+    --accent-green: #2e6a36;
+    --accent-green-dim: rgba(46, 106, 54, 0.12);
+    --accent-purple: #6a3d8f;   /* plum */
+    --accent-purple-dim: rgba(106, 61, 143, 0.1);
+    --accent-yellow: #7d5a00;   /* mustard */
+    --accent-yellow-dim: rgba(125, 90, 0, 0.12);
+    --accent-blue: #27548a;
+    --accent-pink: #a8431b;     /* rust */
 
-    --gradient-primary: linear-gradient(135deg, #0e7490 0%, #6d28d9 100%);
-    --gradient-art: linear-gradient(100deg, #0891b2 0%, #7c3aed 35%, #db2777 65%, #d97706 100%);
+    --gradient-primary: linear-gradient(135deg, #0b6468 0%, #6a3d8f 100%);
+    --gradient-art: linear-gradient(100deg, #0b6468 0%, #6a3d8f 40%, #a8431b 75%, #b07a10 100%);
 
-    --border-color: rgba(15, 23, 42, 0.1);
-    --border-glow: rgba(14, 116, 144, 0.35);
+    --border-color: rgba(60, 45, 25, 0.14);
+    --border-glow: rgba(11, 100, 104, 0.4);
 
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
-    --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.12);
-    --shadow-glow: 0 10px 30px rgba(14, 116, 144, 0.12);
+    --shadow-sm: 0 1px 2px rgba(60, 45, 25, 0.06);
+    --shadow-md: 0 4px 14px rgba(60, 45, 25, 0.08);
+    --shadow-lg: 0 14px 40px rgba(60, 45, 25, 0.14);
+    --shadow-glow: 0 10px 28px rgba(60, 45, 25, 0.12);
 
-    --nav-bg: rgba(245, 247, 251, 0.85);
-    --alt-bg: rgba(226, 232, 244, 0.6);
-    --marquee-bg: rgba(255, 255, 255, 0.65);
-    --flow-bg: #f6f8fc;
-    --flow-dot: rgba(15, 23, 42, 0.08);
-    --medal: #b45309;
+    --nav-bg: rgba(241, 235, 223, 0.88);
+    --alt-bg: rgba(229, 220, 203, 0.55);
+    --marquee-bg: rgba(250, 246, 238, 0.7);
+    --flow-bg: #f3ede1;
+    --flow-dot: rgba(60, 45, 25, 0.1);
+    --medal: #a8431b;
 }
 
-:root[data-theme="light"] .aurora-blob { mix-blend-mode: multiply; opacity: 0.09; }
-:root[data-theme="light"] .aurora-3 { opacity: 0.06; }
-:root[data-theme="light"] .grain { opacity: 0.035; }
-:root[data-theme="light"] .section-header::before { -webkit-text-stroke-color: rgba(109, 40, 217, 0.4); }
-:root[data-theme="light"] .hero-description mark { background: linear-gradient(transparent 62%, rgba(124, 58, 237, 0.2) 62%); }
+/* warm, quiet ambience on paper */
+:root[data-theme="light"] .aurora-blob { mix-blend-mode: multiply; opacity: 0.14; }
+:root[data-theme="light"] .aurora-1 { background: #8fc2b8; }
+:root[data-theme="light"] .aurora-2 { background: #cdb2e0; }
+:root[data-theme="light"] .aurora-3 { background: #eab48f; opacity: 0.1; }
+:root[data-theme="light"] .grain { opacity: 0.05; }
+:root[data-theme="light"] #particles-canvas { opacity: 0.45; }
+:root[data-theme="light"] .section-header::before { -webkit-text-stroke-color: rgba(106, 61, 143, 0.45); }
+:root[data-theme="light"] .hero-description mark { background: linear-gradient(transparent 62%, rgba(176, 122, 16, 0.22) 62%); }
 :root[data-theme="light"] .cert-icon svg { filter: none; }
-:root[data-theme="light"] .flow-link::after { background: #0891b2; box-shadow: 0 0 8px rgba(8, 145, 178, 0.6); }
+:root[data-theme="light"] .flow-link { background: repeating-linear-gradient(90deg, rgba(106, 61, 143, 0.45) 0 4px, transparent 4px 8px); }
+:root[data-theme="light"] .flow-link::after { background: #0b6468; box-shadow: 0 0 6px rgba(11, 100, 104, 0.5); }
+
+/* Icon tiles: tinted fill, solid edge and a heavier stroke so they read on cream */
+:root[data-theme="light"] .art-tile {
+    color: var(--accent-cyan);
+    background: #e3e8e1;
+    border: 1px solid rgba(11, 100, 104, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+:root[data-theme="light"] .art-tile svg { stroke-width: 1.9; }
+:root[data-theme="light"] .flow-icon.art-tile { background: var(--bg-card); }
+:root[data-theme="light"] .cert-icon {
+    background: #f3e1d4;
+    border-color: rgba(168, 67, 27, 0.35);
+}
+:root[data-theme="light"] .skill-badge { border-color: rgba(60, 45, 25, 0.12); }
 
 /* Terminals stay dark in both themes: reset the tokens inside them */
 .term {
