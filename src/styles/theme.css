@@ -155,6 +155,7 @@ html:not(.js) .theme-toggle { display: none; }
 
 /* === Section rhythm === */
 .section { padding: 96px 0; }
+.section-header { margin-bottom: 56px; }
 
 /* === About: copy and panels balance out === */
 .about-grid { align-items: start; }
@@ -337,8 +338,7 @@ html:not(.js) .form-fallback { display: none; }
 .footer-copyright { color: var(--text-tertiary); }
 
 /* =============================================
-   Fewer generated-looking defaults: no section numbers,
-   no card on everything, no lift on hover, one-colour buttons
+   Fewer generated-looking defaults: no card on everything, no lift on hover, one-colour buttons
    ============================================= */
 
 .hero-name-art { color: var(--text-primary); }
@@ -357,8 +357,6 @@ html:not(.js) .form-fallback { display: none; }
 .btn-primary { background: var(--accent-cyan); color: var(--bg-primary); }
 .btn-primary:hover { background: var(--text-primary); }
 
-.section-header { text-align: left; margin-bottom: 48px; }
-.section-title { margin-bottom: 0; }
 
 /* About: highlights are a list, not four boxes */
 .about-highlights { gap: 22px 32px; margin-top: 32px; }

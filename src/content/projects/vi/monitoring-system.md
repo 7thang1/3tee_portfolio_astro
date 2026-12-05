@@ -4,10 +4,10 @@ status: "Operational"
 metrics: ["Máy ảo: ~200", "Node OCP bare-metal: ~50"]
 techStack: ["ELK Stack", "APM", "Grafana", "OpenTelemetry"]
 flow:
-  - { label: "VM + OCP", icon: "server", note: "~250 máy" }
-  - { label: "OTel", icon: "signal", note: "thu thập" }
-  - { label: "ELK + APM", icon: "db", note: "lưu trữ" }
-  - { label: "Grafana", icon: "chart", note: "hiển thị" }
+  - { label: "VM + OCP", icon: "server", note: "~250 hosts" }
+  - { label: "OTel", icon: "signal", note: "collect" }
+  - { label: "ELK + APM", icon: "db", note: "store" }
+  - { label: "Grafana", icon: "chart", note: "visualize" }
 order: 2
 ---
 

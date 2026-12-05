@@ -1,6 +1,7 @@
 /* =============================================
    Art layer: aurora and grain behind the page, serif display
-   type, the marquee strip, icon tiles and project pipelines
+   type, outlined section numbers, the marquee strip, icon tiles
+   and project pipelines
    ============================================= */
 
 :root {
@@ -105,6 +106,39 @@ body {
     font-weight: 500;
     background: linear-gradient(transparent 62%, rgba(179, 136, 255, 0.35) 62%);
     padding: 0 2px;
+}
+
+/* === Section headers: editorial, left-aligned, outlined numbers === */
+body {
+    counter-reset: section;
+}
+
+.section-header {
+    position: relative;
+    text-align: left;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 28px;
+    margin-bottom: 72px;
+    counter-increment: section;
+}
+
+.section-header::before {
+    content: counter(section, decimal-leading-zero);
+    grid-row: 1 / span 2;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(5rem, 11vw, 9rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(179, 136, 255, 0.45);
+    user-select: none;
+}
+
+.section-tag {
+    /* the outlined counter already shows the number */
+    display: none;
 }
 
 .section-title {
