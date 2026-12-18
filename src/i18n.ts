@@ -88,6 +88,13 @@ export const ui = {
             copied: 'Đã sao chép',
         },
         footer: { links: 'Liên kết khác' },
+        season: {
+            noel: 'Giáng sinh an lành. Cụm vẫn 50/50 Ready, ông già Noel cứ yên tâm giao quà.',
+            // {t} is filled in by script.js with the time left
+            countdown: 'Còn {t} nữa là sang 2027 (giờ Việt Nam).',
+            newyear: 'Chúc mừng năm mới 2027. Uptime năm nay bắt đầu đếm lại từ 0.',
+            tet: 'Chúc mừng năm mới Đinh Mùi 2027. Chúc bạn một năm an khang, hệ thống không có downtime.',
+        },
     },
     en: {
         meta: {
@@ -167,5 +174,11 @@ export const ui = {
             copied: 'Copied',
         },
         footer: { links: 'Elsewhere' },
+        season: {
+            noel: 'Merry Christmas. The cluster is 50/50 Ready, so Santa can ship on time.',
+            countdown: '{t} until 2027 (Vietnam time).',
+            newyear: 'Happy New Year 2027. This year’s uptime counter starts from zero.',
+            tet: 'Happy Lunar New Year, the Year of the Goat 2027. Wishing you a calm year with no downtime.',
+        },
     },
 } as const;

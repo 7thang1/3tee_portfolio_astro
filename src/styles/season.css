@@ -1,0 +1,77 @@
+/* =============================================
+   Seasons: Noel, the new year and Tết.
+   Set as <html data-season> by the inline script in Layout.astro,
+   from the date in Vietnam (or ?season= to preview).
+   Each season only retints what is already there: the aurora,
+   the hot cells of the heatmap and a short note in the hero.
+   The background weather lives in script.js.
+   ============================================= */
+
+/* --- The note under the hero text --- */
+.season-note { display: none; }
+
+html.js[data-season] .season-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 46ch;
+    margin: -16px 0 32px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.season-icon { display: none; flex-shrink: 0; margin-top: 2px; }
+[data-season="noel"] .season-icon-noel,
+[data-season="newyear"] .season-icon-newyear,
+[data-season="tet"] .season-icon-tet { display: block; }
+
+[data-season="noel"] .season-icon { color: #9fd3ff; }
+[data-season="newyear"] .season-icon { color: #ffd740; }
+[data-season="tet"] .season-icon { color: #f6c343; }
+:root[data-theme="light"][data-season="noel"] .season-icon { color: #2f6aa3; }
+:root[data-theme="light"][data-season="newyear"] .season-icon { color: #855600; }
+:root[data-theme="light"][data-season="tet"] .season-icon { color: #a4161a; }
+
+/* countdown digits keep their width while they tick */
+[data-season="newyear"] .season-text { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1024px) {
+    html.js[data-season] .season-note { margin-inline: auto; text-align: left; }
+}
+
+/* --- Noel: cold blue sky, a touch of holly red --- */
+[data-season="noel"] .aurora-1 { background: #4f9bd9; }
+[data-season="noel"] .aurora-2 { background: #8fb8e8; }
+[data-season="noel"] .aurora-3 { background: #d9485f; opacity: 0.12; }
+
+/* heatmap: hot machines glow red and green like a string of lights */
+[data-season="noel"] :is(.cm-grid, .cm-ramp) i[data-l="3"] { background: #3fae6a; }
+[data-season="noel"] :is(.cm-grid, .cm-ramp) i[data-l="4"] { background: #e5484d; }
+[data-season] .cm-grid i.restarting { background: transparent; }
+[data-season] .cm-grid i.lit {
+    background: #ffd740;
+    box-shadow: 0 0 8px rgba(255, 215, 64, 0.85);
+}
+
+/* --- New year: midnight blue with gold --- */
+[data-season="newyear"] .aurora-1 { background: #3b5bdb; }
+[data-season="newyear"] .aurora-2 { background: #ffd740; opacity: 0.12; }
+[data-season="newyear"] .aurora-3 { background: #b388ff; }
+[data-season="newyear"] :is(.cm-grid, .cm-ramp) i[data-l="3"] { background: #c9a227; }
+[data-season="newyear"] :is(.cm-grid, .cm-ramp) i[data-l="4"] { background: #ffd740; }
+
+/* --- Tết: lucky red and hoa mai gold --- */
+[data-season="tet"] .aurora-1 { background: #d62828; opacity: 0.14; }
+[data-season="tet"] .aurora-2 { background: #f6c343; opacity: 0.12; }
+[data-season="tet"] .aurora-3 { background: #ff7b3a; opacity: 0.1; }
+[data-season="tet"] :is(.cm-grid, .cm-ramp) i[data-l="3"] { background: #e5484d; }
+[data-season="tet"] :is(.cm-grid, .cm-ramp) i[data-l="4"] { background: #f6c343; }
+[data-season="tet"] .marquee-sep { color: #f6c343; }
+
+/* light theme: keep the tints soft on the steel paper */
+:root[data-theme="light"][data-season] .aurora-blob { opacity: 0.16; }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-season] .cm-grid i.lit { box-shadow: none; }
+}
