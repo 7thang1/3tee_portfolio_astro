@@ -176,23 +176,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (note && season) {
         const text = note.querySelector('.season-text');
+        const notes = JSON.parse(note.dataset.notes || '{}')[season] || [];
+        let firstLine = () => notes[0];
         if (season === 'newyear') {
-            const tick = () => {
+            // the first line is the live countdown, then the jokes
+            firstLine = () => {
                 const left = newYear - Date.now();
-                if (left > 0) {
-                    text.textContent = note.dataset.countdown.replace('{t}', countdownText(left));
-                } else {
-                    if (!note.dataset.done) {
-                        note.dataset.done = '1';
-                        if (left > -60000 && window.__burst) for (let i = 0; i < 6; i++) setTimeout(() => window.__burst(innerWidth * (0.2 + Math.random() * 0.6), innerHeight * (0.15 + Math.random() * 0.3)), i * 350);
-                    }
-                    text.textContent = note.dataset.newyear;
+                if (left > 0) return note.dataset.countdown.replace('{t}', countdownText(left));
+                if (!note.dataset.done) {
+                    note.dataset.done = '1';
+                    if (left > -60000 && window.__burst) for (let i = 0; i < 6; i++) setTimeout(() => window.__burst(innerWidth * (0.2 + Math.random() * 0.6), innerHeight * (0.15 + Math.random() * 0.3)), i * 350);
                 }
+                return note.dataset.newyear;
             };
-            tick();
-            setInterval(tick, 1000);
-        } else {
-            text.textContent = note.dataset[season];
+            notes.unshift('');
+        }
+        let index = 0;
+        const show = () => { text.textContent = index === 0 ? firstLine() : notes[index]; };
+        show();
+        if (season === 'newyear') setInterval(() => { if (index === 0) show(); }, 1000);
+        // a new line every few seconds; a quick fade when motion is allowed
+        if (notes.length > 1) {
+            setInterval(() => {
+                if (document.hidden) return;
+                const next = () => { index = (index + 1) % notes.length; show(); note.classList.remove('is-swapping'); };
+                if (motion) { note.classList.add('is-swapping'); setTimeout(next, 260); } else next();
+            }, 6500);
         }
     }
 
@@ -302,42 +311,80 @@ document.addEventListener('DOMContentLoaded', () => {
     const r = s => `<span style="color:#ff6b6b">${s}</span>`;
     const y = s => `<span style="color:#ffd740">${s}</span>`;
     const seasonCommands = {
-        noel: {
-            cmd: 'oc get pods -n north-pole', output: [
-                dim('NAME                      READY   STATUS    RESTARTS'),
-                `sleigh-dispatcher-7f9c4   1/1     ${g('Running')}   0`,
-                `gift-queue-mq-0           1/1     ${g('Running')}   0`,
-                `reindeer-0 … reindeer-8   9/9     ${g('Running')}   0`,
-                `chimney-ingress-5b8d      1/1     ${g('Running')}   0`,
-                '',
-                vi ? `${r('●')} ${g('●')} ${y('●')}  Giáng sinh an lành!` : `${r('●')} ${g('●')} ${y('●')}  Merry Christmas!`,
-            ],
-        },
-        newyear: {
-            cmd: 'date && uptime --since 2026-01-01', output: [
-                () => new Date().toLocaleString(vi ? 'vi-VN' : 'en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'full', timeStyle: 'medium' }),
-                '',
-                () => {
-                    const left = newYear - Date.now();
-                    return left > 0
-                        ? `${p(vi ? 'Sang 2027 sau:' : 'Until 2027:')}  ${y(countdownText(left))}`
-                        : y(vi ? '2027 đã lên. Chúc mừng năm mới!' : '2027 is live. Happy New Year!');
-                },
-                `${p('Uptime 2026:')}  ${g('99.99%')}`,
-                `${p(vi ? 'Sự cố lớn:' : 'Major incidents:')}  ${g('0')}`,
-            ],
-        },
-        tet: {
-            cmd: 'cat /etc/motd', output: [
-                y('  ✿  Xuân Đinh Mùi 2027  ✿'),
-                '',
-                vi ? 'Chúc mừng năm mới!' : 'Happy Lunar New Year!',
-                vi ? 'An khang thịnh vượng, vạn sự như ý.' : 'Peace, health and a year that goes to plan.',
-                `${r('Lì xì:')}  ${y(vi ? '0 downtime, 100% Ready' : 'zero downtime, 100% Ready')}`,
-            ],
-        },
+        noel: [
+            {
+                cmd: 'oc get pods -n north-pole', output: [
+                    dim('NAME                      READY   STATUS    RESTARTS'),
+                    `sleigh-dispatcher-7f9c4   1/1     ${g('Running')}   0`,
+                    `gift-queue-mq-0           1/1     ${g('Running')}   0`,
+                    `reindeer-0 … reindeer-8   9/9     ${g('Running')}   0`,
+                    `rudolph-nose-led          1/1     ${g('Running')}   ${y('3 (blinks)')}`,
+                    `chimney-ingress-5b8d      0/1     ${y('Pending')}   0`,
+                    '',
+                    dim(vi ? '# chimney-ingress chờ ống khói, chung cư không có' : '# chimney-ingress is waiting for a chimney'),
+                ],
+            },
+            {
+                cmd: 'oc logs deploy/sleigh-dispatcher --tail=6', output: [
+                    `${dim('23:58:02')} ${g('INFO')}  route planned: 2,147 homes, Ho Chi Minh City`,
+                    `${dim('23:59:40')} ${y('WARN')}  no chimney at apartment block, falling back to balcony`,
+                    `${dim('00:00:03')} ${g('INFO')}  cookies consumed: 3 (budget: 2)`,
+                    `${dim('00:00:05')} ${y('WARN')}  reindeer-4 asked for a raise`,
+                    `${dim('00:00:09')} ${g('INFO')}  gifts delivered: ${g('100%')}, SLA met`,
+                    '',
+                    vi ? `${r('●')} ${g('●')} ${y('●')}  Giáng sinh an lành!` : `${r('●')} ${g('●')} ${y('●')}  Merry Christmas!`,
+                ],
+            },
+        ],
+        newyear: [
+            {
+                cmd: 'date && uptime --since 2026-01-01', output: [
+                    () => new Date().toLocaleString(vi ? 'vi-VN' : 'en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'full', timeStyle: 'medium' }),
+                    '',
+                    () => {
+                        const left = newYear - Date.now();
+                        return left > 0
+                            ? `${p(vi ? 'Sang 2027 sau:' : 'Until 2027:')}  ${y(countdownText(left))}`
+                            : y(vi ? '2027 đã lên. Chúc mừng năm mới!' : '2027 is live. Happy New Year!');
+                    },
+                    `${p('Uptime 2026:')}  ${g('99.99%')}`,
+                    `${p(vi ? 'Sự cố lớn:' : 'Major incidents:')}  ${g('0')}`,
+                ],
+            },
+            {
+                cmd: 'crontab -l', output: [
+                    dim('# m h  dom mon dow  command'),
+                    `0 0  1   1   *    ${y('/usr/local/bin/fireworks --all-nodes')}`,
+                    `0 0  1   1   *    /usr/local/bin/reset-uptime-counter`,
+                    `5 0  1   1   *    /usr/local/bin/write-resolutions ${dim('--max 3 --realistic')}`,
+                    `0 9  2   1   *    /usr/local/bin/back-to-work ${dim('--reluctantly')}`,
+                ],
+            },
+        ],
+        tet: [
+            {
+                cmd: 'cat /etc/motd', output: [
+                    y('  ✿  Xuân Đinh Mùi 2027  ✿'),
+                    '',
+                    vi ? 'Chúc mừng năm mới!' : 'Happy Lunar New Year!',
+                    vi ? 'An khang thịnh vượng, vạn sự như ý.' : 'Peace, health and a year that goes to plan.',
+                    `${r('Lì xì:')}  ${y(vi ? '0 downtime, 100% Ready' : 'zero downtime, 100% Ready')}`,
+                ],
+            },
+            {
+                cmd: 'oc get secret li-xi -n gia-dinh -o yaml', output: [
+                    'apiVersion: v1',
+                    'kind: Secret',
+                    'metadata:',
+                    '  name: li-xi',
+                    `  annotations: { from: ${y('ông bà')}, opened-before-mung-1: ${r('"false"')} }`,
+                    'data:',
+                    `  amount: bWF5IG3huq9uIG5ow6kh  ${dim(vi ? '# base64, đừng decode trước mùng 1' : '# base64, no peeking before Tết')}`,
+                ],
+            },
+        ],
     };
-    if (seasonCommands[season]) commands.unshift(seasonCommands[season]);
+    if (seasonCommands[season]) commands.unshift(...seasonCommands[season]);
 
     const typed = document.getElementById('typed-command');
     const output = document.getElementById('terminal-output');
@@ -435,6 +482,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 restartLater();
             }, 2600 + Math.random() * 3000);
         })();
+    }
+
+    // ========== Season button in the heatmap: open a present, launch a firework, ask for lì xì ==========
+    const seasonBox = document.getElementById('cm-season');
+    if (seasonBox && season) {
+        const btn = seasonBox.querySelector('.cm-season-btn');
+        const msg = seasonBox.querySelector('.cm-season-msg');
+        const gifts = (JSON.parse(seasonBox.dataset.gifts || '{}')[season] || []).slice();
+        const cells = Array.from(document.querySelectorAll('#cluster-map .cm-grid i'));
+        btn.textContent = btn.dataset[season];
+        let last = -1, timer = 0;
+        btn.addEventListener('click', () => {
+            const at = Math.floor(Math.random() * cells.length);
+            const cell = cells[at];
+            const id = at < 50 ? `node-${String(at + 1).padStart(2, '0')}` : `vm-${String(at - 49).padStart(3, '0')}`;
+            let pick;
+            do { pick = Math.floor(Math.random() * gifts.length); } while (gifts.length > 1 && pick === last);
+            last = pick;
+            msg.textContent = gifts[pick].replace('{id}', id);
+            cells.forEach(c => c.classList.remove('picked'));
+            cell.classList.add('picked');
+            clearTimeout(timer);
+            timer = setTimeout(() => cell.classList.remove('picked'), 2400);
+            if (season === 'newyear' && window.__burst) {
+                const r = cell.getBoundingClientRect();
+                window.__burst(r.left + r.width / 2, Math.max(r.top - 40, 60));
+            }
+        });
     }
 
     // ========== Contact form → prefilled email ==========

@@ -7,6 +7,7 @@ import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const t = ui[Astro.props.lang].cluster;
+const season = ui[Astro.props.lang].season;
 
 function mulberry32(seed: number) {
     return () => {
@@ -65,5 +66,10 @@ const ramp = [0, 1, 2, 3, 4];
             <span><i class="cm-restart-key" aria-hidden="true"></i>{t.restarting}</span>
             <span class="cm-note">{t.note}</span>
         </figcaption>
+        <div class="cm-season" id="cm-season" data-gifts={JSON.stringify(season.gifts)}>
+            <button type="button" class="cm-season-btn" data-noel={season.action.noel}
+                data-newyear={season.action.newyear} data-tet={season.action.tet}></button>
+            <p class="cm-season-msg" role="status"></p>
+        </div>
     </div>
 </figure>

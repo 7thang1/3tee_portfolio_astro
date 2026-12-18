@@ -30,8 +30,8 @@ const season = ui[Astro.props.lang].season;
             <h1 class="hero-name" id="hero-name"><span class="hero-name-line">Thi Tan</span> <span class="hero-name-art">Thinh</span></h1>
             <p class="hero-role">{t.role}</p>
             <p class="hero-description">{t.lede}</p>
-            <p class="season-note" id="season-note" data-noel={season.noel} data-countdown={season.countdown}
-                data-newyear={season.newyear} data-tet={season.tet} aria-live="off">
+            <p class="season-note" id="season-note" data-notes={JSON.stringify(season.notes)}
+                data-countdown={season.countdown} data-newyear={season.newyear}>
                 <Icon name="snowflake" size={18} class="season-icon season-icon-noel" />
                 <Icon name="sparkle" size={18} class="season-icon season-icon-newyear" />
                 <Icon name="blossom" size={18} class="season-icon season-icon-tet" />
