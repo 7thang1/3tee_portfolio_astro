@@ -7,59 +7,202 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
     const motion = root.classList.contains('motion');
 
-    // ========== Particle background ==========
+    const season = root.dataset.season || '';
+    const vi = root.lang === 'vi';
+
+    // ========== Background: constellation, or the season's weather ==========
+    // noel: slow snow · newyear: the odd firework · tet: hoa mai petals drifting down
     const canvas = document.getElementById('particles-canvas');
     if (canvas && motion) {
         const ctx = canvas.getContext('2d');
+        const light = () => root.dataset.theme === 'light';
+        const rand = (a, b) => a + Math.random() * (b - a);
         let particles = [];
+        let sparks = [];
+
+        function spawn(fromTop) {
+            const w = canvas.width, h = canvas.height;
+            if (season === 'noel') {
+                return { x: rand(0, w), y: fromTop ? rand(-40, -5) : rand(0, h), r: rand(0.8, 2.6),
+                    vy: rand(0.25, 0.9), sway: rand(0.4, 1.2), phase: rand(0, 6.3), alpha: rand(0.35, 0.85) };
+            }
+            if (season === 'tet') {
+                return { x: rand(0, w), y: fromTop ? rand(-40, -10) : rand(0, h), r: rand(3.2, 6),
+                    vy: rand(0.3, 0.75), sway: rand(0.6, 1.6), phase: rand(0, 6.3), rot: rand(0, 6.3), spin: rand(-0.02, 0.02),
+                    alpha: rand(0.55, 0.95), petals: Math.random() < 0.25 ? 1 : 5 };
+            }
+            return { x: rand(0, w), y: rand(0, h), r: rand(0.5, 2), vx: rand(-0.2, 0.2), vy: rand(-0.2, 0.2),
+                alpha: rand(0.1, 0.5), rgb: ['0, 229, 255', '179, 136, 255', '255, 122, 182'][Math.floor(Math.random() * 3)] };
+        }
 
         function resize() {
             canvas.width = innerWidth;
             canvas.height = innerHeight;
             const small = innerWidth < 768;
-            const count = Math.min(Math.floor((canvas.width * canvas.height) / (small ? 20000 : 12000)), small ? 60 : 120);
-            particles = Array.from({ length: count }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                size: Math.random() * 1.5 + 0.5,
-                vx: (Math.random() - 0.5) * 0.4,
-                vy: (Math.random() - 0.5) * 0.4,
-                alpha: Math.random() * 0.4 + 0.1,
-                rgb: ['0, 229, 255', '179, 136, 255', '255, 122, 182'][Math.floor(Math.random() * 3)],
-            }));
+            const density = season === 'tet' ? (small ? 38000 : 26000) : (small ? 20000 : 12000);
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / density), small ? 60 : 120);
+            particles = Array.from({ length: count }, () => spawn(false));
         }
         resize();
         addEventListener('resize', resize);
 
-        function frame() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (const p of particles) {
-                p.x += p.vx; p.y += p.vy;
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        // a firework: a burst of sparks that fall and fade
+        function burst(x, y) {
+            const colors = ['255, 215, 64', '0, 229, 255', '255, 122, 182', '179, 136, 255'];
+            const rgb = colors[Math.floor(Math.random() * colors.length)];
+            const n = 46;
+            for (let i = 0; i < n; i++) {
+                const a = (i / n) * Math.PI * 2 + rand(-0.05, 0.05);
+                const v = rand(1.2, 3.2);
+                sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, rgb });
+            }
+        }
+        window.__burst = burst; // the new-year countdown uses it at midnight
+        if (season === 'newyear') {
+            (function next() {
+                setTimeout(() => {
+                    if (!document.hidden && sparks.length < 400) burst(rand(0.15, 0.85) * canvas.width, rand(0.12, 0.45) * canvas.height);
+                    next();
+                }, rand(2600, 5200));
+            })();
+        }
+
+        function drawBlossom(p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+            // hoa mai: warm yellow; a deeper gold on the light theme so it doesn't wash out
+            ctx.fillStyle = light() ? '#e0a100' : '#f6c343';
+            if (p.petals === 1) {
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha})`;
+                ctx.ellipse(0, 0, p.r * 0.55, p.r * 0.9, 0, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                for (let k = 0; k < 5; k++) {
+                    ctx.rotate((Math.PI * 2) / 5);
+                    ctx.beginPath();
+                    ctx.ellipse(0, -p.r * 0.62, p.r * 0.38, p.r * 0.6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = light() ? '#b4540f' : '#d9731f';
+                ctx.beginPath();
+                ctx.arc(0, 0, p.r * 0.24, 0, Math.PI * 2);
                 ctx.fill();
             }
-            ctx.lineWidth = 0.5;
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const d2 = dx * dx + dy * dy;
-                    if (d2 < 14400) {
+            ctx.restore();
+        }
+
+        let t = 0;
+        function frame() {
+            t += 1;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width, h = canvas.height;
+
+            if (season === 'noel' || season === 'tet') {
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.y += p.vy;
+                    p.x += Math.sin(t * 0.01 + p.phase) * p.sway * 0.35;
+                    if (p.y > h + 20) { particles[i] = spawn(true); continue; }
+                    if (season === 'noel') {
                         ctx.beginPath();
-                        ctx.strokeStyle = `rgba(0, 229, 255, ${0.06 * (1 - Math.sqrt(d2) / 120)})`;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = light() ? `rgba(85, 110, 150, ${0.25 + p.alpha * 0.55})` : `rgba(235, 242, 255, ${p.alpha})`;
+                        ctx.fill();
+                    } else {
+                        p.rot += p.spin;
+                        drawBlossom(p);
                     }
                 }
+            } else {
+                for (const p of particles) {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha})`;
+                    ctx.fill();
+                }
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const d2 = dx * dx + dy * dy;
+                        if (d2 < 14400) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 229, 255, ${0.06 * (1 - Math.sqrt(d2) / 120)})`;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            if (sparks.length) {
+                ctx.lineCap = 'round';
+                ctx.lineWidth = 1.8;
+                for (const s of sparks) {
+                    const px = s.x, py = s.y;
+                    s.x += s.vx; s.y += s.vy;
+                    s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.035;
+                    s.life -= 0.012;
+                    // a short streak behind each spark reads as motion
+                    ctx.beginPath();
+                    ctx.moveTo(px - s.vx * 3, py - s.vy * 3);
+                    ctx.lineTo(s.x, s.y);
+                    ctx.strokeStyle = `rgba(${s.rgb}, ${Math.max(s.life, 0)})`;
+                    ctx.stroke();
+                }
+                sparks = sparks.filter(s => s.life > 0);
             }
             requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
+    }
+
+    // ========== Season note under the hero text ==========
+    const note = document.getElementById('season-note');
+    const newYear = Date.UTC(2027, 0, 1) - 7 * 3600e3; // midnight 1 Jan 2027 in Vietnam
+    function countdownText(ms) {
+        const s = Math.max(0, Math.floor(ms / 1000));
+        const d = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+        const pad = n => String(n).padStart(2, '0');
+        return d > 0 ? (vi ? `${d} ngày ${pad(hh)}:${pad(mm)}:${pad(ss)}` : `${d}d ${pad(hh)}:${pad(mm)}:${pad(ss)}`)
+            : `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+    }
+    if (note && season) {
+        const text = note.querySelector('.season-text');
+        const notes = JSON.parse(note.dataset.notes || '{}')[season] || [];
+        let firstLine = () => notes[0];
+        if (season === 'newyear') {
+            // the first line is the live countdown, then the jokes
+            firstLine = () => {
+                const left = newYear - Date.now();
+                if (left > 0) return note.dataset.countdown.replace('{t}', countdownText(left));
+                if (!note.dataset.done) {
+                    note.dataset.done = '1';
+                    if (left > -60000 && window.__burst) for (let i = 0; i < 6; i++) setTimeout(() => window.__burst(innerWidth * (0.2 + Math.random() * 0.6), innerHeight * (0.15 + Math.random() * 0.3)), i * 350);
+                }
+                return note.dataset.newyear;
+            };
+            notes.unshift('');
+        }
+        let index = 0;
+        const show = () => { text.textContent = index === 0 ? firstLine() : notes[index]; };
+        show();
+        if (season === 'newyear') setInterval(() => { if (index === 0) show(); }, 1000);
+        // a new line every few seconds; a quick fade when motion is allowed
+        if (notes.length > 1) {
+            setInterval(() => {
+                if (document.hidden) return;
+                const next = () => { index = (index + 1) % notes.length; show(); note.classList.remove('is-swapping'); };
+                if (motion) { note.classList.add('is-swapping'); setTimeout(next, 260); } else next();
+            }, 6500);
+        }
     }
 
     // ========== Theme ==========
@@ -165,6 +308,84 @@ document.addEventListener('DOMContentLoaded', () => {
         },
     ];
 
+    const r = s => `<span style="color:#ff6b6b">${s}</span>`;
+    const y = s => `<span style="color:#ffd740">${s}</span>`;
+    const seasonCommands = {
+        noel: [
+            {
+                cmd: 'oc get pods -n north-pole', output: [
+                    dim('NAME                      READY   STATUS    RESTARTS'),
+                    `sleigh-dispatcher-7f9c4   1/1     ${g('Running')}   0`,
+                    `gift-queue-mq-0           1/1     ${g('Running')}   0`,
+                    `reindeer-0 … reindeer-8   9/9     ${g('Running')}   0`,
+                    `rudolph-nose-led          1/1     ${g('Running')}   ${y('3 (blinks)')}`,
+                    `chimney-ingress-5b8d      0/1     ${y('Pending')}   0`,
+                    '',
+                    dim(vi ? '# chimney-ingress chờ ống khói, chung cư không có' : '# chimney-ingress is waiting for a chimney'),
+                ],
+            },
+            {
+                cmd: 'oc logs deploy/sleigh-dispatcher --tail=6', output: [
+                    `${dim('23:58:02')} ${g('INFO')}  route planned: 2,147 homes, Ho Chi Minh City`,
+                    `${dim('23:59:40')} ${y('WARN')}  no chimney at apartment block, falling back to balcony`,
+                    `${dim('00:00:03')} ${g('INFO')}  cookies consumed: 3 (budget: 2)`,
+                    `${dim('00:00:05')} ${y('WARN')}  reindeer-4 asked for a raise`,
+                    `${dim('00:00:09')} ${g('INFO')}  gifts delivered: ${g('100%')}, SLA met`,
+                    '',
+                    vi ? `${r('●')} ${g('●')} ${y('●')}  Giáng sinh an lành!` : `${r('●')} ${g('●')} ${y('●')}  Merry Christmas!`,
+                ],
+            },
+        ],
+        newyear: [
+            {
+                cmd: 'date && uptime --since 2026-01-01', output: [
+                    () => new Date().toLocaleString(vi ? 'vi-VN' : 'en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'full', timeStyle: 'medium' }),
+                    '',
+                    () => {
+                        const left = newYear - Date.now();
+                        return left > 0
+                            ? `${p(vi ? 'Sang 2027 sau:' : 'Until 2027:')}  ${y(countdownText(left))}`
+                            : y(vi ? '2027 đã lên. Chúc mừng năm mới!' : '2027 is live. Happy New Year!');
+                    },
+                    `${p('Uptime 2026:')}  ${g('99.99%')}`,
+                    `${p(vi ? 'Sự cố lớn:' : 'Major incidents:')}  ${g('0')}`,
+                ],
+            },
+            {
+                cmd: 'crontab -l', output: [
+                    dim('# m h  dom mon dow  command'),
+                    `0 0  1   1   *    ${y('/usr/local/bin/fireworks --all-nodes')}`,
+                    `0 0  1   1   *    /usr/local/bin/reset-uptime-counter`,
+                    `5 0  1   1   *    /usr/local/bin/write-resolutions ${dim('--max 3 --realistic')}`,
+                    `0 9  2   1   *    /usr/local/bin/back-to-work ${dim('--reluctantly')}`,
+                ],
+            },
+        ],
+        tet: [
+            {
+                cmd: 'cat /etc/motd', output: [
+                    y('  ✿  Xuân Đinh Mùi 2027  ✿'),
+                    '',
+                    vi ? 'Chúc mừng năm mới!' : 'Happy Lunar New Year!',
+                    vi ? 'An khang thịnh vượng, vạn sự như ý.' : 'Peace, health and a year that goes to plan.',
+                    `${r('Lì xì:')}  ${y(vi ? '0 downtime, 100% Ready' : 'zero downtime, 100% Ready')}`,
+                ],
+            },
+            {
+                cmd: 'oc get secret li-xi -n gia-dinh -o yaml', output: [
+                    'apiVersion: v1',
+                    'kind: Secret',
+                    'metadata:',
+                    '  name: li-xi',
+                    `  annotations: { from: ${y('ông bà')}, opened-before-mung-1: ${r('"false"')} }`,
+                    'data:',
+                    `  amount: bWF5IG3huq9uIG5ow6kh  ${dim(vi ? '# base64, đừng decode trước mùng 1' : '# base64, no peeking before Tết')}`,
+                ],
+            },
+        ],
+    };
+    if (seasonCommands[season]) commands.unshift(...seasonCommands[season]);
+
     const typed = document.getElementById('typed-command');
     const output = document.getElementById('terminal-output');
 
@@ -173,7 +394,8 @@ document.addEventListener('DOMContentLoaded', () => {
         lines.forEach((line, i) => {
             const div = document.createElement('div');
             div.className = 'output-line';
-            div.innerHTML = line || '&nbsp;';
+            const value = typeof line === 'function' ? line() : line;
+            div.innerHTML = value || '&nbsp;';
             if (stagger) div.style.animationDelay = `${i * 0.06}s`;
             output.appendChild(div);
         });
@@ -182,6 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typed && output) {
         if (!motion) {
             render(commands[0].output, false);
+            typed.textContent = commands[0].cmd;
         } else {
             let index = 0;
             const run = () => {
@@ -230,6 +453,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, 1400);
 
+        // Noel: a few machines blink like fairy lights
+        if (season === 'noel') {
+            setInterval(() => {
+                if (!visible || document.hidden) return;
+                for (let k = 0; k < 4; k++) {
+                    const cell = cells[Math.floor(Math.random() * cells.length)];
+                    cell.classList.add('lit');
+                    setTimeout(() => cell.classList.remove('lit'), 900 + Math.random() * 600);
+                }
+            }, 700);
+        }
+
         (function restartLater() {
             setTimeout(() => {
                 if (visible && !document.hidden) {
@@ -247,6 +482,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 restartLater();
             }, 2600 + Math.random() * 3000);
         })();
+    }
+
+    // ========== Season button in the heatmap: open a present, launch a firework, ask for lì xì ==========
+    const seasonBox = document.getElementById('cm-season');
+    if (seasonBox && season) {
+        const btn = seasonBox.querySelector('.cm-season-btn');
+        const msg = seasonBox.querySelector('.cm-season-msg');
+        const gifts = (JSON.parse(seasonBox.dataset.gifts || '{}')[season] || []).slice();
+        const cells = Array.from(document.querySelectorAll('#cluster-map .cm-grid i'));
+        btn.textContent = btn.dataset[season];
+        let last = -1, timer = 0;
+        btn.addEventListener('click', () => {
+            const at = Math.floor(Math.random() * cells.length);
+            const cell = cells[at];
+            const id = at < 50 ? `node-${String(at + 1).padStart(2, '0')}` : `vm-${String(at - 49).padStart(3, '0')}`;
+            let pick;
+            do { pick = Math.floor(Math.random() * gifts.length); } while (gifts.length > 1 && pick === last);
+            last = pick;
+            msg.textContent = gifts[pick].replace('{id}', id);
+            cells.forEach(c => c.classList.remove('picked'));
+            cell.classList.add('picked');
+            clearTimeout(timer);
+            timer = setTimeout(() => cell.classList.remove('picked'), 2400);
+            if (season === 'newyear' && window.__burst) {
+                const r = cell.getBoundingClientRect();
+                window.__burst(r.left + r.width / 2, Math.max(r.top - 40, 60));
+            }
+        });
     }
 
     // ========== Contact form → prefilled email ==========

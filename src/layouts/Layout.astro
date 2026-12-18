@@ -5,6 +5,7 @@ import { ui, homePath, langs, type Lang } from '../i18n';
 import '../styles/global.css';
 import '../styles/art.css';
 import '../styles/theme.css';
+import '../styles/season.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -52,6 +53,26 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
             try { saved = localStorage.getItem('theme'); } catch (e) {}
             root.dataset.theme = saved === 'light' || saved === 'dark' ? saved
                 : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+            // Season, by the date in Vietnam (UTC+7). Preview any of them with ?season=noel|newyear|tet|off
+            var now = new Date();
+            var vn = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+            var y = vn.getFullYear(), m = vn.getMonth() + 1, d = vn.getDate(), md = m * 100 + d;
+            var season = '';
+            if (md >= 1201 && md <= 1226) season = 'noel';
+            else if (md >= 1227 || md <= 103) season = 'newyear';
+            else {
+                // Lunar New Year day; decorations go up ~2.5 weeks before and come down at Rằm tháng Giêng
+                var tet = { 2027: [2, 6], 2028: [1, 26], 2029: [2, 13] }[y];
+                if (tet) {
+                    var diff = (Date.UTC(y, m - 1, d) - Date.UTC(y, tet[0] - 1, tet[1])) / 864e5;
+                    if (diff >= -17 && diff <= 14) season = 'tet';
+                }
+            }
+            var ask = new URLSearchParams(location.search).get('season');
+            if (ask === 'noel' || ask === 'newyear' || ask === 'tet') season = ask;
+            if (ask === 'off') season = '';
+            if (season) root.dataset.season = season;
         })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

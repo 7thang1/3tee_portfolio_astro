@@ -88,6 +88,56 @@ export const ui = {
             copied: 'Đã sao chép',
         },
         footer: { links: 'Liên kết khác' },
+        season: {
+            // rotating lines under the hero text; {t} in countdown is filled in by script.js
+            notes: {
+                noel: [
+                    'Giáng sinh an lành. Cụm vẫn 50/50 Ready, ông già Noel cứ yên tâm giao quà.',
+                    'Tuần này change freeze. Ai muốn đổi cấu hình production thì làm đơn gửi ông già Noel.',
+                    'Năm nay mình ngoan: 0 sự cố lớn. Xin một món quà là đêm on-call điện thoại im re.',
+                    'Tuần lộc đã qua health check, xe trượt tuyết đã scale lên 9 replica.',
+                ],
+                newyear: [
+                    'Kế hoạch 2027: viết runbook trước khi cần tới nó.',
+                    'Pháo hoa đêm giao thừa đã có change request, được duyệt, có cả kế hoạch rollback.',
+                    'Uptime 2026 khép sổ ở 99,99%. Cái 0,01% kia mình xin giữ bí mật.',
+                ],
+                tet: [
+                    'Chúc mừng năm mới Đinh Mùi 2027. Chúc bạn một năm an khang, hệ thống không có downtime.',
+                    'Mùng 1 không deploy, mùng 2 không restart, mùng 3 mới dám mở laptop.',
+                    'Năm Mùi chúc hệ thống hiền như cừu, không ai bị page lúc nửa đêm.',
+                    'Bánh chưng đã chia đều cho 50 node, cân tải ổn định.',
+                ],
+            },
+            countdown: 'Còn {t} nữa là sang 2027 (giờ Việt Nam).',
+            newyear: 'Chúc mừng năm mới 2027. Uptime năm nay bắt đầu đếm lại từ 0.',
+            // the button in the heatmap and what the picked machine says; {id} is the machine
+            action: { noel: 'Mở một món quà', newyear: 'Bắn một quả pháo', tet: 'Xin lì xì' },
+            gifts: {
+                noel: [
+                    '{id} tặng bạn: một buổi postmortem không ai bị đổ lỗi.',
+                    '{id} tặng bạn: nút Ctrl+Z cho production.',
+                    '{id} tặng bạn: lần này nguyên nhân không phải DNS.',
+                    '{id} tặng bạn: một changelog viết đầy đủ, không có dòng "fix bug".',
+                    '{id} tặng bạn: chứng chỉ SSL tự gia hạn trước 30 ngày.',
+                    '{id} tặng bạn: một cái alert vừa kêu là biết ngay phải làm gì.',
+                ],
+                newyear: [
+                    '{id} vừa bắn một quả. Không ảnh hưởng SLA.',
+                    '{id} xin bắn thêm một quả. Đã duyệt.',
+                    '{id} bắn pháo xong tự scale về 0. Tiết kiệm.',
+                    '{id}: "Năm mới, kernel mới."',
+                ],
+                tet: [
+                    '{id} lì xì bạn: một năm không bị page lúc 3 giờ sáng.',
+                    '{id} lì xì bạn: deploy chiều thứ Sáu mà vẫn bình yên.',
+                    '{id} lì xì bạn: disk lúc nào cũng dưới 70%.',
+                    '{id} lì xì bạn: rollback chạy được ngay lần đầu.',
+                    '{id} lì xì bạn: alert nào cũng có runbook đi kèm.',
+                    '{id} lì xì bạn: backup đã test restore thật.',
+                ],
+            },
+        },
     },
     en: {
         meta: {
@@ -167,5 +217,53 @@ export const ui = {
             copied: 'Copied',
         },
         footer: { links: 'Elsewhere' },
+        season: {
+            notes: {
+                noel: [
+                    'Merry Christmas. The cluster is 50/50 Ready, so Santa can ship on time.',
+                    'Change freeze this week. Production config changes go through Santa.',
+                    'I was good this year: zero major incidents. All I want is a quiet on-call night.',
+                    'The reindeer passed their health checks and the sleigh is scaled to 9 replicas.',
+                ],
+                newyear: [
+                    'Resolution for 2027: write the runbook before I need it.',
+                    'Tonight’s fireworks have an approved change request, rollback plan included.',
+                    '2026 closed at 99.99% uptime. The other 0.01% stays between us.',
+                ],
+                tet: [
+                    'Happy Lunar New Year, the Year of the Goat 2027. Wishing you a calm year with no downtime.',
+                    'Day one of Tết: no deploys. Day two: no restarts. Day three: maybe open the laptop.',
+                    'May your systems be as gentle as a goat this year, and may nobody get paged at midnight.',
+                    'The bánh chưng has been split evenly across 50 nodes. Load is balanced.',
+                ],
+            },
+            countdown: '{t} until 2027 (Vietnam time).',
+            newyear: 'Happy New Year 2027. This year’s uptime counter starts from zero.',
+            action: { noel: 'Open a present', newyear: 'Launch a firework', tet: 'Ask for lì xì' },
+            gifts: {
+                noel: [
+                    '{id} got you: a blameless postmortem.',
+                    '{id} got you: Ctrl+Z for production.',
+                    '{id} got you: an outage that, for once, was not DNS.',
+                    '{id} got you: a changelog with no "fix bug" lines.',
+                    '{id} got you: TLS certificates that renew 30 days early.',
+                    '{id} got you: an alert that tells you exactly what to do.',
+                ],
+                newyear: [
+                    '{id} launched one. SLA unaffected.',
+                    '{id} asked to launch another. Approved.',
+                    '{id} launched and scaled itself back to zero. Thrifty.',
+                    '{id}: "New year, new kernel."',
+                ],
+                tet: [
+                    '{id} gives you lì xì: a year without 3 a.m. pages.',
+                    '{id} gives you lì xì: Friday afternoon deploys that just work.',
+                    '{id} gives you lì xì: disks that stay under 70%.',
+                    '{id} gives you lì xì: a rollback that works the first time.',
+                    '{id} gives you lì xì: a runbook for every alert.',
+                    '{id} gives you lì xì: backups with a tested restore.',
+                ],
+            },
+        },
     },
 } as const;
