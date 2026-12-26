@@ -136,11 +136,6 @@ body {
     user-select: none;
 }
 
-.section-tag {
-    /* the outlined counter already shows the number */
-    display: none;
-}
-
 .section-title {
     font-family: var(--font-display);
     font-weight: 400;
@@ -217,12 +212,9 @@ body {
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
 }
-
-/* Project / cert titles get the serif voice too */
 .project-title,
 .cert-name,
-.timeline-title,
-.contact-heading {
+.timeline-title {
     font-family: var(--font-display);
     font-weight: 400;
     font-style: italic;
@@ -232,13 +224,6 @@ body {
 .project-title { font-size: 1.75rem; line-height: 1.15; }
 .timeline-title { font-size: 1.7rem; line-height: 1.15; }
 .cert-name { font-size: 1.35rem; line-height: 1.25; }
-.contact-heading { font-size: 2.4rem; line-height: 1.1; }
-
-.footer-text {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.15rem;
-}
 
 /* === Responsive === */
 @media (max-width: 1024px) {
@@ -294,12 +279,6 @@ body {
 @keyframes iconWiggle {
     30% { transform: rotate(-8deg) scale(1.08); }
     60% { transform: rotate(5deg); }
-}
-
-/* Certification medal */
-.cert-icon svg {
-    color: var(--medal);
-    filter: drop-shadow(0 0 10px rgba(255, 215, 64, 0.35));
 }
 
 /* --- Project pipeline diagram --- */

@@ -9,6 +9,9 @@ const site = process.env.SITE_URL
 // https://astro.build/config
 export default defineConfig({
     site,
+    // Inline the stylesheet: it is small, and it saves a render-blocking request
+    // chained behind the HTML.
+    build: { inlineStylesheets: 'always' },
     i18n: {
         defaultLocale: 'vi',
         locales: ['vi', 'en'],

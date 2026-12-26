@@ -254,16 +254,10 @@ html:not(.js) .theme-toggle { display: none; }
 
 .cm-note { margin-left: auto; font-style: italic; }
 @media (max-width: 700px) { .cm-note { margin-left: 0; flex-basis: 100%; } }
-
-/* one consistent medal tile for all certifications */
-.cert-icon {
-    background: linear-gradient(135deg, rgba(238, 0, 0, 0.16), rgba(238, 0, 0, 0.04));
-    border: 1px solid rgba(238, 0, 0, 0.3);
-}
 .form-textarea { min-height: 190px; }
 
 /* without motion the output is simply there */
-html:not(.motion) .terminal-output .output-line { opacity: 1; transform: none; animation: none; }
+html:not(.motion) .terminal-output .output-line { clip-path: none; animation: none; }
 
 /* terminal output keeps its column alignment */
 .terminal-output .output-line { white-space: pre; }
@@ -296,9 +290,6 @@ html:not(.motion) .terminal-output .output-line { opacity: 1; transform: none; a
     color: var(--accent-cyan);
 }
 
-/* === Certifications === */
-.cert-text { position: relative; z-index: 1; }
-
 /* === Contact === */
 .contact-items { gap: 12px; }
 .contact-item { padding: 14px 18px; }
@@ -328,8 +319,6 @@ html:not(.js) .form-fallback { display: none; }
 .copy-status { color: var(--accent-green); font-family: var(--font-mono); }
 .copy-status:not(:empty)::before { content: '✓ '; }
 
-.status-bar-item dd { font-family: var(--font-mono); font-size: 0.75rem; }
-
 /* === Footer === */
 .footer-links a { display: inline-block; padding: 12px 4px; }
 .form-input { min-height: 46px; }
@@ -356,7 +345,6 @@ html:not(.js) .form-fallback { display: none; }
 .btn-secondary:hover { transform: none; box-shadow: none; }
 .btn-primary { background: var(--accent-cyan); color: var(--bg-primary); }
 .btn-primary:hover { background: var(--text-primary); }
-
 
 /* About: highlights are a list, not four boxes */
 .about-highlights { gap: 22px 32px; margin-top: 32px; }
@@ -448,10 +436,9 @@ a.contact-item:hover .contact-value { color: var(--accent-cyan); text-decoration
 
 /* === Reduced motion: everything settles === */
 @media (prefers-reduced-motion: reduce) {
-    .terminal-window,
-    .logo-cursor,
-    .cursor-blink,
-    .status-dot-live {
+.terminal-window,
+.logo-cursor,
+.cursor-blink {
         animation: none;
     }
     .cm-grid i { transition: none; }

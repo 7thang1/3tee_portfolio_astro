@@ -89,7 +89,7 @@ export const ui = {
         },
         footer: { links: 'Liên kết khác' },
         season: {
-            // rotating lines under the hero text; {t} in countdown is filled in by script.js
+            // rotating lines under the hero text; {t} in countdown is filled in by site.js
             notes: {
                 noel: [
                     'Giáng sinh an lành. Cụm vẫn 50/50 Ready, ông già Noel cứ yên tâm giao quà.',
