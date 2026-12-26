@@ -66,7 +66,7 @@ src/
     ├── art.css          the editorial / illustration layer on top
     ├── theme.css        light theme, heatmap, layout and accessibility fixes
     └── season.css       Christmas, new year and Tết touches
-public/script.js         terminal typing, heatmap, theme, navigation, contact form
+src/scripts/site.js         terminal typing, heatmap, theme, navigation, contact form
 ```
 
 <br>

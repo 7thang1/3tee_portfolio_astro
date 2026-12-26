@@ -198,10 +198,22 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             notes.unshift('');
         }
+        // All lines sit stacked in one grid cell, so the box is always as tall as the
+        // longest one and swapping lines never pushes the buttons below.
+        // The new-year countdown line is sized by its after-midnight text, the longer one.
+        const spans = notes.map((line, i) => {
+            const el = document.createElement('span');
+            el.textContent = i === 0 && season === 'newyear' ? note.dataset.newyear : line;
+            text.appendChild(el);
+            return el;
+        });
         let index = 0;
-        const show = () => { text.textContent = index === 0 ? firstLine() : notes[index]; };
+        const show = () => {
+            spans.forEach((el, i) => el.classList.toggle('is-current', i === index)); // hidden ones are visibility: hidden
+            if (index === 0) spans[0].textContent = firstLine();
+        };
         show();
-        if (season === 'newyear') setInterval(() => { if (index === 0) show(); }, 1000);
+        if (season === 'newyear') setInterval(() => { if (index === 0) spans[0].textContent = firstLine(); }, 1000);
         // a new line every few seconds; a quick fade when motion is allowed
         if (notes.length > 1) {
             setInterval(() => {

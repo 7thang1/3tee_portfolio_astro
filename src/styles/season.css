@@ -4,7 +4,7 @@
    from the date in Vietnam (or ?season= to preview).
    Each season only retints what is already there: the aurora,
    the hot cells of the heatmap and a short note in the hero.
-   The background weather lives in script.js.
+   The background weather lives in site.js.
    ============================================= */
 
 /* --- The note under the hero text --- */
@@ -19,7 +19,7 @@ html.js[data-season] .season-note {
     font-size: 0.95rem;
     line-height: 1.55;
     color: var(--text-secondary);
-    /* the text arrives from script.js: keep room for two lines so the buttons below don't jump */
+    /* the text arrives from site.js: keep room for two lines so the buttons below don't jump */
     min-height: 3.1em;
 }
 
@@ -35,7 +35,9 @@ html.js[data-season] .season-note {
 :root[data-theme="light"][data-season="newyear"] .season-icon { color: #855600; }
 :root[data-theme="light"][data-season="tet"] .season-icon { color: #a4161a; }
 
-html.js[data-season] .season-note .season-text { transition: opacity 0.26s ease; }
+html.js[data-season] .season-note .season-text { display: grid; transition: opacity 0.26s ease; }
+.season-text > span { grid-area: 1 / 1; visibility: hidden; }
+.season-text > span.is-current { visibility: visible; }
 .season-note.is-swapping .season-text { opacity: 0; }
 
 /* countdown digits keep their width while they tick */
