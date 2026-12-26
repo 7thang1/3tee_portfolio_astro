@@ -93,17 +93,23 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.restore();
         }
 
-        let t = 0;
-        function frame() {
-            t += 1;
+        let t = 0, last = 0;
+        function frame(now) {
+            requestAnimationFrame(frame);
+            // The weather is slow, so ~30 fps is enough and halves the cost on phones.
+            // Fireworks get the full frame rate while they are in the air.
+            if (!sparks.length && now - last < 30) return;
+            const k = last ? Math.min((now - last) / 16.7, 3) : 1; // keep speeds in real time
+            last = now;
+            t += k;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const w = canvas.width, h = canvas.height;
 
             if (season === 'noel' || season === 'tet') {
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
-                    p.y += p.vy;
-                    p.x += Math.sin(t * 0.01 + p.phase) * p.sway * 0.35;
+                    p.y += p.vy * k;
+                    p.x += Math.sin(t * 0.01 + p.phase) * p.sway * 0.35 * k;
                     if (p.y > h + 20) { particles[i] = spawn(true); continue; }
                     if (season === 'noel') {
                         ctx.beginPath();
@@ -111,13 +117,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         ctx.fillStyle = light() ? `rgba(85, 110, 150, ${0.25 + p.alpha * 0.55})` : `rgba(235, 242, 255, ${p.alpha})`;
                         ctx.fill();
                     } else {
-                        p.rot += p.spin;
+                        p.rot += p.spin * k;
                         drawBlossom(p);
                     }
                 }
             } else {
                 for (const p of particles) {
-                    p.x += p.vx; p.y += p.vy;
+                    p.x += p.vx * k; p.y += p.vy * k;
                     if (p.x < 0 || p.x > w) p.vx *= -1;
                     if (p.y < 0 || p.y > h) p.vy *= -1;
                     ctx.beginPath();
@@ -159,7 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 sparks = sparks.filter(s => s.life > 0);
             }
-            requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
     }

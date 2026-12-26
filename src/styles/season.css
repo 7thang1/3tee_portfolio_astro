@@ -19,6 +19,8 @@ html.js[data-season] .season-note {
     font-size: 0.95rem;
     line-height: 1.55;
     color: var(--text-secondary);
+    /* the text arrives from script.js: keep room for two lines so the buttons below don't jump */
+    min-height: 3.1em;
 }
 
 .season-icon { display: none; flex-shrink: 0; margin-top: 2px; }

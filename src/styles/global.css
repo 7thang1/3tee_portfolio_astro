@@ -708,7 +708,7 @@ img {
     line-height: 1.8;
 }
 
-.t-comment { color: #546e7a; }
+.t-comment { color: #7d8f9b; } /* 5.7:1 on the terminal */
 .t-command { color: var(--accent-cyan); }
 .t-string { color: var(--accent-green); }
 .t-variable { color: var(--accent-purple); }
