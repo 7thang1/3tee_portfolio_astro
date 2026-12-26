@@ -74,7 +74,7 @@
 :root[data-theme="light"] .art-tile svg { stroke-width: 1.9; }
 :root[data-theme="light"] .flow-icon.art-tile { background: var(--bg-card); }
 :root[data-theme="light"] .flow-link { background: repeating-linear-gradient(90deg, rgba(91, 61, 143, 0.45) 0 4px, transparent 4px 8px); }
-:root[data-theme="light"] .flow-link::after { background: var(--accent-cyan); box-shadow: none; }
+:root[data-theme="light"] .flow-link::after { --packet: var(--accent-cyan); --packet-glow: transparent; }
 
 /* Terminals stay dark in both themes: reset the tokens inside them */
 .term {
