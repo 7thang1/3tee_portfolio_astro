@@ -13,7 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========== Background: constellation, or the season's weather ==========
     // noel: slow snow · newyear: the odd firework · tet: hoa mai petals drifting down
     const canvas = document.getElementById('particles-canvas');
-    if (canvas && motion) {
+    // Start after the first frame: sizing the canvas reads the viewport, which would
+    // force an early layout while the page is still being shown.
+    if (canvas && motion) requestAnimationFrame(() => setTimeout(() => {
         const ctx = canvas.getContext('2d');
         const light = () => root.dataset.theme === 'light';
         const rand = (a, b) => a + Math.random() * (b - a);
@@ -167,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         requestAnimationFrame(frame);
-    }
+    }));
 
     // ========== Season note under the hero text ==========
     const note = document.getElementById('season-note');
@@ -245,7 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => link.classList.toggle('active', link.dataset.section === current));
     }
     addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // first run after the first frame, so reading offsetTop doesn't force an early layout
+    requestAnimationFrame(() => setTimeout(onScroll));
 
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-links');
