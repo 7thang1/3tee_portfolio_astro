@@ -73,6 +73,12 @@ const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : pat
             if (ask === 'noel' || ask === 'newyear' || ask === 'tet') season = ask;
             if (ask === 'off') season = '';
             if (season) root.dataset.season = season;
+
+            // Boot sequence: once per tab session, and never with reduced motion. Replay it with ?boot=1
+            var seen = null;
+            try { seen = sessionStorage.getItem('booted'); } catch (e) { seen = '1'; }
+            var replay = new URLSearchParams(location.search).get('boot') === '1';
+            if (root.classList.contains('motion') && (!seen || replay)) root.dataset.boot = '';
         })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
