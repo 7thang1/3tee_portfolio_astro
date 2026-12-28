@@ -406,6 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     if (seasonCommands[season]) commands.unshift(...seasonCommands[season]);
 
+    const boot = 'boot' in root.dataset;
     const typed = document.getElementById('typed-command');
     const output = document.getElementById('terminal-output');
 
@@ -445,8 +446,45 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 })();
             };
-            setTimeout(run, 600);
+            if (boot) {
+                // on phones the terminal sits below the first screen: wait until it is seen
+                const seen = new IntersectionObserver(([e]) => {
+                    if (!e.isIntersecting) return;
+                    seen.disconnect();
+                    bootLog(run);
+                }, { threshold: 0.35 });
+                seen.observe(output.closest('.terminal-window'));
+            } else setTimeout(run, 600);
         }
+    }
+
+    // First visit in this tab: a short systemd-style log, then the usual prompt.
+    // It plays inside the terminal only; the rest of the hero is already on screen.
+    function bootLog(done) {
+        try { sessionStorage.setItem('booted', '1'); } catch (e) { /* private mode */ }
+        const ok = `[  ${g('OK')}  ]`;
+        const lines = [
+            dim('Booting 3tee-portfolio ...'),
+            `${ok} Started crio.service`,
+            `${ok} Started kubelet.service`,
+            `${ok} Reached etcd quorum (3/3)`,
+            `${ok} Started kube-apiserver`,
+            `${ok} Mounted /var/lib/runbooks`,
+            `[ <span style="color:#ffd740">SKIP</span> ] Friday deploys`,
+            `${ok} Nodes: 50/50 Ready`,
+            `Welcome. ${dim('Login: guest')}`,
+        ];
+        output.innerHTML = '';
+        let i = 0;
+        (function next() {
+            const div = document.createElement('div');
+            div.className = 'output-line is-boot';
+            div.innerHTML = lines[i++];
+            output.appendChild(div);
+            // uneven gaps, like a real boot
+            if (i < lines.length) return setTimeout(next, 70 + Math.random() * 160);
+            setTimeout(() => { delete root.dataset.boot; done(); }, 900);
+        })();
     }
 
     // ========== Cluster heatmap: load drifts, now and then a rolling restart ==========
@@ -459,7 +497,36 @@ document.addEventListener('DOMContentLoaded', () => {
             vm: { el: map.querySelector('[data-count="vm"]'), n: 200 },
         };
         let visible = false;
-        new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(map);
+        let up = !boot; // load drift and restarts wait until every machine is up
+        new IntersectionObserver(([e]) => { visible = up && e.isIntersecting; }).observe(map);
+
+        // Same first visit: machines start powered off and come up when the panel scrolls into view
+        if (boot) {
+            cells.forEach(c => c.classList.add('off'));
+            Object.values(counters).forEach(c => { c.el.textContent = '0'; });
+            const powerOn = new IntersectionObserver(([e]) => {
+                if (!e.isIntersecting) return;
+                powerOn.disconnect();
+                const start = performance.now();
+                // nodes first, then the VMs they host; each at its own moment
+                const at = cells.map((c, i) => (i < 50 ? Math.random() * 700 : 500 + Math.random() * 1100));
+                const live = { node: 0, vm: 0 };
+                (function tick(now) {
+                    cells.forEach((c, i) => {
+                        if (at[i] === null || now - start < at[i]) return;
+                        at[i] = null;
+                        c.classList.remove('off');
+                        live[c.parentElement.dataset.kind]++;
+                    });
+                    counters.node.el.textContent = live.node;
+                    counters.vm.el.textContent = live.vm;
+                    if (live.node + live.vm < cells.length) return requestAnimationFrame(tick);
+                    up = true;
+                    visible = true;
+                })(start);
+            }, { threshold: 0.4 });
+            powerOn.observe(map);
+        }
 
         setInterval(() => {
             if (!visible || document.hidden) return;
